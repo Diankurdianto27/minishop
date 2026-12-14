@@ -4,110 +4,189 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mini Shop — BARANG YUNIK</title>
+<meta name="description" content="Kumpulan produk pilihan dari BARANG YUNIK. Pesan dan checkout langsung di Lazada.">
+<meta name="theme-color" content="#ffffff">
 <style>
-  :root { --red: #d62b2b; --ink: #1c1c1c; --muted: #666; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         color: var(--ink); background: #f6f6f4; }
-  header { background: var(--red); color: #fff; padding: 22px 18px; }
-  header h1 { margin: 0 0 4px; font-size: 22px; }
-  header p { margin: 0; opacity: .9; font-size: 14px; }
-  main { max-width: 980px; margin: 18px auto; padding: 0 14px 40px;
-         display: grid; grid-template-columns: 1fr; gap: 14px; align-items: stretch; }
-  @media (min-width: 640px) { main { grid-template-columns: repeat(2, 1fr); max-width: 900px; } }
-  @media (min-width: 960px) { main { grid-template-columns: repeat(3, 1fr); max-width: 1100px; } }
-  .card { background: #fff; border-radius: 14px; padding: 16px;
-          box-shadow: 0 1px 3px rgba(0,0,0,.08);
-          display: flex; flex-direction: column; }
-  .card h2 { margin: 0 0 6px; font-size: 16px; line-height: 1.35; }
-  .price { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
-  .price s { color: var(--muted); font-weight: 400; margin-right: 6px; }
-  .btn { display: inline-block; background: var(--red); color: #fff; text-decoration: none;
-         padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 14px;
-         margin-top: auto; align-self: flex-start; }
-  .video { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; }
-  .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 10px 0 4px;
-                background: #000; border-radius: 10px; overflow: hidden; }
-  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  footer { max-width: 980px; margin: 0 auto; padding: 0 14px 40px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+:root{
+  --red:#d02a2a; --red-dark:#b32323; --ink:#171717; --muted:#66665f;
+  --line:#e7e7e2; --bg:#f4f4f1; --card:#ffffff; --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:16px;padding-bottom:14px;flex-wrap:wrap}
+.brand{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.tagline{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.pill{flex:0 0 auto;margin:0;font-size:11px;font-weight:700;color:#7a3b2e;
+  background:#fdecea;border:1px solid #f6d2cc;border-radius:999px;padding:5px 9px}
+main{padding:18px 0 44px}
+.hero{display:grid;grid-template-columns:1fr;gap:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:22px;padding:14px;
+  box-shadow:0 12px 30px rgba(23,23,23,.06)}
+@media(min-width:820px){
+  .hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:20px;gap:22px}
+}
+.hero-media{position:relative;margin:0;border-radius:16px;overflow:hidden;
+  background:#111;aspect-ratio:4/3}
+.hero-media img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-fallback{display:grid;place-items:center;height:100%;min-height:220px;color:#fff;
+  font-weight:800;background:linear-gradient(135deg,#d02a2a,#8f1d1d)}
+.hero-body{padding:4px 4px 6px}
+.kicker{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--red)}
+.hero h2{margin:6px 0 4px;font-size:clamp(20px,2.4vw,27px);line-height:1.22;
+  letter-spacing:-.01em}
+.price{margin:0;font-size:19px;font-weight:800}
+.price s{font-weight:500;color:var(--muted);font-size:15px;margin-right:6px}
+.price-lg{font-size:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px;
+  padding:13px 18px;border-radius:13px;min-height:48px;border:0;cursor:pointer}
+.btn:hover{background:var(--red-dark)}
+.btn-lg{width:100%;font-size:16px;margin-top:10px}
+.text-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#4b4b45;
+  font-size:13.5px;font-weight:600;text-decoration:none;
+  border-bottom:1px solid #cfcec7;align-self:flex-start}
+.text-link:hover{color:var(--red);border-color:var(--red)}
+.section-label{margin:26px 0 10px;font-size:12px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1120px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{display:flex;flex-direction:column;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.thumb{position:relative;display:block;aspect-ratio:1/1;background:#111;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.card:hover .thumb img{transform:scale(1.04)}
+.play{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(0,0,0,.72);color:#fff;text-decoration:none;font-size:11px;font-weight:700;
+  padding:6px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.play-hero{left:12px;bottom:12px;font-size:12.5px;padding:9px 12px;background:rgba(0,0,0,.78)}
+.card-body{display:flex;flex-direction:column;gap:4px;padding:12px 13px 14px;flex:1}
+.card h2{margin:0;font-size:14px;line-height:1.35;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.card .price{font-size:16px;margin-top:2px}
+.card .btn{width:100%;margin-top:8px;padding:11px 12px;font-size:13.5px;
+  min-height:42px;border-radius:11px}
+.thumb-empty{display:grid;place-items:center;height:100%;color:#fff;font-size:13px;
+  background:linear-gradient(135deg,#3a3a3a,#111)}
+.site-footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 28px}
+.site-footer p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
+
 </style>
 </head>
 <body>
-<header>
-  <h1>Mini Shop — BARANG YUNIK</h1>
-  <p>Kumpulan produk pilihan, pesan lewat Lazada</p>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <p class="brand">BARANG YUNIK</p>
+      <p class="tagline">Kumpulan produk pilihan, pesan lewat Lazada</p>
+    </div>
+    <p class="pill">Afiliasi</p>
+  </div>
 </header>
 <main>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/zCJjZLtbvjY" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women</h2>
-    <p class="price">Rp138.500</p>
-    <a class="btn" href="https://s.lazada.co.id/s.046ngX?t=p-i9RBSp8-sHXaCwy&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/eyze9wxvvIk" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY</h2>
-    <p class="price">Rp99.000</p>
-    <a class="btn" href="https://s.lazada.co.id/s.046jsD?t=p-i6YlDhL-sCcogwb&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/vC_rDij9je8" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>NMR Setelan Kulot Tunik Biba Print Vol 3357</h2>
-    <p class="price">Rp228.000</p>
-    <a class="btn" href="https://s.lazada.co.id/s.046rrY?t=p-i9TUxdk-sHb06GP&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/t0dghXqxOHE" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black</h2>
-    <p class="price">Rp303.900</p>
-    <a class="btn" href="https://s.lazada.co.id/s.046CIk?t=p-i9Xugy5-sHfRSYd&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/U02ETItBqhU" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage</h2>
-    <p class="price">Rp270.000</p>
-    <a class="btn" href="https://s.lazada.co.id/s.046zIt?t=p-i9T91F6-sHaWi7h&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/zTfbhREBocg" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Casual Mens Sweaters</h2>
-    <p class="price">Rp78.750</p>
-    <a class="btn" href="https://s.lazada.co.id/s.046Ltx?t=p-iczDA-snXeE&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/MPlHuw4UXlI" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005</h2>
-    <p class="price">Rp1.225.000</p>
-    <a class="btn" href="https://s.lazada.co.id/s.046EFC?t=p-i7rE6R7-sElJ0BG&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/ka8_w2n6tHM" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305</h2>
-    <p class="price">Rp169.000</p>
-    <a class="btn" href="https://s.lazada.co.id/s.04hYJW?t=p-iKZ0il7-s22uCwlz&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/w4LvaxvgaE8" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health</h2>
-    <p class="price">Rp86.802</p>
-    <a class="btn" href="https://s.lazada.co.id/s.046uCS?t=p-i97SwA1-sG8LGVQ&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/lG9LsgkJdRs" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Lee Cooper Slim Fit Long Chino Logan Blue</h2>
-    <p class="price">Rp299.500</p>
-    <a class="btn" href="https://s.lazada.co.id/s.04h0Ru?t=p-i8iFBNv-sFia96D&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
-  </div>
-  <div class="card">
-      <div class="video-wrap">    <iframe src="https://www.youtube.com/embed/k_1xkGBcKdM" title="Video YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>  </div>
-    <h2>Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media</h2>
-    <p class="price">Rp50.900</p>
-    <a class="btn" href="https://s.lazada.co.id/s.04hdIs?t=p-i9YiamH-sHgVedx&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Beli di Lazada</a>
+  <div class="wrap">
+  <section class="hero">
+    <div class="hero-media"><img src="assets/vid-zCJjZLtbvjY.jpg" alt="New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women"><a class="play play-hero" href="https://youtu.be/zCJjZLtbvjY" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Tonton video</a></div>
+    <div class="hero-body">
+      <p class="kicker">Unggulan</p>
+      <h2>New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women</h2>
+      <p class="price price-lg">Rp138.500</p>
+      <a class="btn btn-lg" href="https://s.lazada.co.id/s.046ngX?t=p-i9RBSp8-sHXaCwy&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+      <a class="text-link" href="https://youtu.be/zCJjZLtbvjY" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Tonton video pembelian</a>
+    </div>
+  </section>  <p class="section-label">Lainnya</p>
+  <section class="grid" aria-label="Produk lainnya">
+  <article class="card">
+    <a class="thumb" href="https://youtu.be/eyze9wxvvIk" target="_blank" rel="noopener" aria-label="Tonton video: Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY"><img src="assets/vid-eyze9wxvvIk.jpg" alt="Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY</h2>
+      <p class="price">Rp99.000</p>
+      <a class="btn" href="https://s.lazada.co.id/s.046jsD?t=p-i6YlDhL-sCcogwb&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/vC_rDij9je8" target="_blank" rel="noopener" aria-label="Tonton video: NMR Setelan Kulot Tunik Biba Print Vol 3357"><img src="assets/vid-vC_rDij9je8.jpg" alt="NMR Setelan Kulot Tunik Biba Print Vol 3357" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>NMR Setelan Kulot Tunik Biba Print Vol 3357</h2>
+      <p class="price">Rp228.000</p>
+      <a class="btn" href="https://s.lazada.co.id/s.046rrY?t=p-i9TUxdk-sHb06GP&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/t0dghXqxOHE" target="_blank" rel="noopener" aria-label="Tonton video: Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black"><img src="assets/vid-t0dghXqxOHE.jpg" alt="Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black</h2>
+      <p class="price">Rp303.900</p>
+      <a class="btn" href="https://s.lazada.co.id/s.046CIk?t=p-i9Xugy5-sHfRSYd&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/U02ETItBqhU" target="_blank" rel="noopener" aria-label="Tonton video: Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage"><img src="assets/vid-U02ETItBqhU.jpg" alt="Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage</h2>
+      <p class="price">Rp270.000</p>
+      <a class="btn" href="https://s.lazada.co.id/s.046zIt?t=p-i9T91F6-sHaWi7h&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/zTfbhREBocg" target="_blank" rel="noopener" aria-label="Tonton video: Casual Mens Sweaters"><img src="assets/vid-zTfbhREBocg.jpg" alt="Casual Mens Sweaters" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Casual Mens Sweaters</h2>
+      <p class="price">Rp78.750</p>
+      <a class="btn" href="https://s.lazada.co.id/s.046Ltx?t=p-iczDA-snXeE&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/MPlHuw4UXlI" target="_blank" rel="noopener" aria-label="Tonton video: Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005"><img src="assets/vid-MPlHuw4UXlI.jpg" alt="Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005</h2>
+      <p class="price">Rp1.225.000</p>
+      <a class="btn" href="https://s.lazada.co.id/s.046EFC?t=p-i7rE6R7-sElJ0BG&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/ka8_w2n6tHM" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305"><img src="assets/vid-ka8_w2n6tHM.jpg" alt="Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305</h2>
+      <p class="price">Rp169.000</p>
+      <a class="btn" href="https://s.lazada.co.id/s.04hYJW?t=p-iKZ0il7-s22uCwlz&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/w4LvaxvgaE8" target="_blank" rel="noopener" aria-label="Tonton video: Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health"><div class="thumb-empty">Tanpa foto</div><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health</h2>
+      <p class="price">Rp86.802</p>
+      <a class="btn" href="https://s.lazada.co.id/s.046uCS?t=p-i97SwA1-sG8LGVQ&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/lG9LsgkJdRs" target="_blank" rel="noopener" aria-label="Tonton video: Lee Cooper Slim Fit Long Chino Logan Blue"><img src="assets/vid-lG9LsgkJdRs.jpg" alt="Lee Cooper Slim Fit Long Chino Logan Blue" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Lee Cooper Slim Fit Long Chino Logan Blue</h2>
+      <p class="price">Rp299.500</p>
+      <a class="btn" href="https://s.lazada.co.id/s.04h0Ru?t=p-i8iFBNv-sFia96D&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  <article class="card">
+    <a class="thumb" href="https://youtu.be/k_1xkGBcKdM" target="_blank" rel="noopener" aria-label="Tonton video: Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media"><img src="assets/vid-k_1xkGBcKdM.jpg" alt="Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media</h2>
+      <p class="price">Rp50.900</p>
+      <a class="btn" href="https://s.lazada.co.id/s.04hdIs?t=p-i9YiamH-sHgVedx&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Beli di Lazada</a>
+    </div>
+  </article>  </section>
   </div>
 </main>
-<footer>
-  <p>Mini shop afiliasi. Halaman ini bukan toko Lazada; pesan dan pembayaran dilakukan di Lazada.
-  Saya menerima komisi kecil jika Anda membeli melalui link di halaman ini, tanpa tambahan biaya.</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Mini shop afiliasi. Halaman ini bukan toko Lazada; pesan dan pembayaran dilakukan di Lazada.<br>
+    Saya menerima komisi kecil jika Anda membeli melalui link di halaman ini, tanpa tambahan biaya.</p>
+  </div>
 </footer>
 </body>
 </html>
