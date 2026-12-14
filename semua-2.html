@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Shop — BARANG YUNIK</title>
+<meta name="description" content="Kumpulan produk pilihan dari BARANG YUNIK. Pesan lewat Lazada/Shopee sesuai tombol.">
+<meta name="theme-color" content="#ffffff">
+<style>
+
+:root{
+  --red:#d02a2a; --red-dark:#b32323; --ink:#171717; --muted:#66665f;
+  --line:#e7e7e2; --bg:#f4f4f1; --card:#ffffff; --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:16px;padding-bottom:14px;flex-wrap:wrap}
+.brand{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.tagline{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.pill{flex:0 0 auto;margin:0;font-size:11px;font-weight:700;color:#7a3b2e;
+  background:#fdecea;border:1px solid #f6d2cc;border-radius:999px;padding:5px 9px}
+main{padding:18px 0 44px}
+.hero{display:grid;grid-template-columns:1fr;gap:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:22px;padding:14px;
+  box-shadow:0 12px 30px rgba(23,23,23,.06)}
+@media(min-width:820px){
+  .hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:20px;gap:22px}
+}
+.hero-media{position:relative;margin:0;border-radius:16px;overflow:hidden;
+  background:#fff;aspect-ratio:4/3}
+.hero-media img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-fallback{display:grid;place-items:center;height:100%;min-height:220px;color:#fff;
+  font-weight:800;background:linear-gradient(135deg,#d02a2a,#8f1d1d)}
+.hero-body{padding:4px 4px 6px}
+.kicker{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--red)}
+.hero h2{margin:6px 0 4px;font-size:clamp(20px,2.4vw,27px);line-height:1.22;
+  letter-spacing:-.01em}
+.price{margin:0;font-size:19px;font-weight:800}
+.price s{font-weight:500;color:var(--muted);font-size:15px;margin-right:6px}
+.price-lg{font-size:22px}
+.meta{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px;
+  padding:13px 18px;border-radius:13px;min-height:48px;border:0;cursor:pointer}
+.btn:hover{background:var(--red-dark)}
+.btn-lg{width:100%;font-size:16px;margin-top:10px}
+.buy-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.buy-links .btn{flex:1 1 160px;margin-top:0}
+.buy-links .btn.soft{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.buy-links .btn.muted{background:#eee;color:var(--muted);cursor:default}
+.buy-links .btn-lg{flex:1 1 180px}
+@media(max-width:420px){.buy-links .btn{flex:1 1 100%}}
+.text-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#4b4b45;
+  font-size:13.5px;font-weight:600;text-decoration:none;
+  border-bottom:1px solid #cfcec7;align-self:flex-start}
+.text-link:hover{color:var(--red);border-color:var(--red)}
+.section-label{margin:26px 0 10px;font-size:12px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+.all-link{margin:18px 0 0;text-align:center}
+.all-link a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);
+  text-decoration:none;font-size:14px;font-weight:700;border:1px solid var(--line);
+  border-radius:999px;padding:10px 16px}
+.all-link a:hover{border-color:var(--red);color:var(--red)}
+.back{margin:0 0 12px;font-size:14px}
+.back a{color:#4b4b45;text-decoration:none;border-bottom:1px solid #cfcec7}
+.back a:hover{color:var(--red);border-color:var(--red)}
+.pager{display:flex;gap:8px;justify-content:center;margin:18px 0 0;flex-wrap:wrap}
+.pager a,.pager span{border:1px solid var(--line);border-radius:999px;padding:7px 12px;
+  text-decoration:none;font-size:13px;color:#4b4b45}
+.pager .current{background:#171717;color:#fff;border-color:#171717}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1120px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{display:flex;flex-direction:column;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.thumb{position:relative;display:block;aspect-ratio:1/1;background:#111;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.card:hover .thumb img{transform:scale(1.04)}
+.play{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(0,0,0,.72);color:#fff;text-decoration:none;font-size:11px;font-weight:700;
+  padding:6px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.play-hero{left:12px;bottom:12px;font-size:12.5px;padding:9px 12px;background:rgba(0,0,0,.78)}
+.card-body{display:flex;flex-direction:column;gap:4px;padding:12px 13px 14px;flex:1}
+.card h2{margin:0;font-size:14px;line-height:1.35;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.card .price{font-size:16px;margin-top:2px}
+.card .btn{width:100%;margin-top:8px;padding:11px 12px;font-size:13.5px;
+  min-height:42px;border-radius:11px}
+.thumb-empty{display:grid;place-items:center;height:100%;color:#fff;font-size:13px;
+  background:linear-gradient(135deg,#3a3a3a,#111)}
+.site-footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 28px}
+.site-footer p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <p class="brand">BARANG YUNIK</p>
+      <p class="tagline">Kumpulan produk pilihan, pesan lewat Lazada/Shopee</p>
+    </div>
+    <p class="pill">Afiliasi</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+  <p class="back"><a href="index.html">← Beranda</a></p>
+  <p class="section-label">Semua produk (57)</p>
+  <section class="grid" aria-label="Semua produk">
+  <article class="card">
+    <a class="thumb" href="https://youtu.be/k_1xkGBcKdM" target="_blank" rel="noopener" aria-label="Tonton video: Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media"><img src="assets/prod-8758218721.png" alt="Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    <div class="card-body">
+      <h2>Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media</h2>
+      <p class="price">Rp50.900</p>
+      <p class="meta">Stok: 110 · Terjual: 3</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.04hdIs?t=p-i9YiamH-sHgVedx&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>  <article class="card">
+    <div class="thumb"><img src="assets/prod-7868514737.jpg" alt="Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <h2>Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan</h2>
+      <p class="price">Rp71.953</p>
+      <p class="meta">Stok: 50 · Terjual: 0</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.04GXuk?t=p-i8aVU81-sFaWJUq&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>  <article class="card">
+    <div class="thumb"><img src="assets/prod-5766026522.jpg" alt="Mineral Botanica First Defense t ON Twin Pack" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <h2>Mineral Botanica First Defense t ON Twin Pack</h2>
+      <p class="price">Rp54.500</p>
+      <p class="meta">Stok: 220 · Terjual: 0</p>
+      <div class="buy-links">
+        <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F28356514%252F8359257635&amp;goods_id=﻿8359257635" target="_blank" rel="noopener">Lihat di Shopee</a>
+        <a class="btn" href="https://s.lazada.co.id/s.0fUUr3?t=p-i6IDetm-sCFL0DW&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>  <article class="card">
+    <div class="thumb"><img src="assets/prod-6320622136.jpg" alt="ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <h2>ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP</h2>
+      <p class="price">Rp67.150</p>
+      <p class="meta">Stok: 134 · Terjual: 0</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.04ujt4?t=p-i6tkgYK-sD63GQW&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>  <article class="card">
+    <div class="thumb"><img src="assets/prod-8292856396.jpg" alt="New! Emina Sun battle SPF 35 PA +++ ++ + acne clear CICA + allantoin airy acne soothing 50 ml-sunscreen to protect against UV rays for oily, acne-prone, sensitive skin. Light weight, no whitecast, fresh. Tested in-vivo non-acnegenic &amp; no" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <h2>New! Emina Sun battle SPF 35 PA +++ ++ + acne clear CICA + allantoin airy acne soothing 50 ml-sunscreen to protect against UV rays for oily, acne-prone, sensitive skin. Light weight, no whitecast, fresh. Tested in-vivo non-acnegenic &amp; no</h2>
+      <p class="price">Rp36.500</p>
+      <p class="meta">Stok: 6533 · Terjual: 2</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.0fU6y7?t=p-i93DymK-sG35Lwa&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>  <article class="card">
+    <div class="thumb"><img src="assets/prod-18855140762.jpg" alt="Nevada Sablon Dtf Fruit 4 Kaos Anak Perempuan 123912366" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <h2>Nevada Sablon Dtf Fruit 4 Kaos Anak Perempuan 123912366</h2>
+      <p class="price">Rp31.800</p>
+      <p class="meta">Stok: 9 · Terjual: 7</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.0fU6yh?t=p-iKa2FRa-s22ui0wR&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>  <article class="card">
+    <div class="thumb"><img src="assets/prod-8343406444.jpg" alt="Cussons Baby Powder 350Gr Extra Fill 100Gr Baby Powder Gentle on the Skin" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <h2>Cussons Baby Powder 350Gr Extra Fill 100Gr Baby Powder Gentle on the Skin</h2>
+      <p class="price">Rp23.590</p>
+      <p class="meta">Stok: 124 · Terjual: 4</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.0fU6y4?t=p-i96e59g-sG75CLO&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>  </section>
+  <nav class="pager" aria-label="Halaman"><a href="semua.html">1</a><span class="current">2</span></nav>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Mini shop afiliasi. Halaman ini bukan toko; pesan dan pembayaran dilakukan di platform sesuai tombol (Lazada/Shopee).<br>
+    Saya menerima komisi kecil jika Anda membeli melalui link di halaman ini, tanpa tambahan biaya.</p>
+  </div>
+</footer>
+</body>
+</html>
