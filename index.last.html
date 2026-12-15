@@ -25,10 +25,18 @@ img{max-width:100%}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding-top:16px;padding-bottom:14px;flex-wrap:wrap}
 .brand{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.brand span{color:var(--red)}
 .tagline{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn.small{min-height:38px;padding:8px 12px;font-size:13px;border-radius:10px}
 .pill{flex:0 0 auto;margin:0;font-size:11px;font-weight:700;color:#7a3b2e;
   background:#fdecea;border:1px solid #f6d2cc;border-radius:999px;padding:5px 9px}
 main{padding:18px 0 44px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 2px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .n{font-size:22px;font-weight:900;color:var(--red);line-height:1.1}
+.stat .l{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
 .hero{display:grid;grid-template-columns:1fr;gap:16px;background:var(--card);
   border:1px solid var(--line);border-radius:22px;padding:14px;
   box-shadow:0 12px 30px rgba(23,23,23,.06)}
@@ -48,7 +56,9 @@ main{padding:18px 0 44px}
 .price{margin:0;font-size:19px;font-weight:800}
 .price s{font-weight:500;color:var(--muted);font-size:15px;margin-right:6px}
 .price-lg{font-size:22px}
-.meta{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.meta{margin:2px 0 0;font-size:11.5px;color:var(--muted);display:flex;
+  justify-content:space-between;gap:8px}
+.sold{color:#0b7a3b;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:15px;
   padding:13px 18px;border-radius:13px;min-height:48px;border:0;cursor:pointer}
@@ -111,7 +121,9 @@ section[id]{scroll-margin-top:64px}
 .card-body{display:flex;flex-direction:column;gap:4px;padding:12px 13px 14px;flex:1}
 .card h2{margin:0;font-size:14px;line-height:1.35;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
-.card .price{font-size:16px;margin-top:2px}
+.card .price{font-size:16px;margin-top:2px;color:var(--red)}
+.card{transition:box-shadow .2s ease,transform .2s ease}
+.card:hover{box-shadow:0 10px 24px rgba(23,23,23,.08);transform:translateY(-2px)}
 .card .btn{width:100%;margin-top:8px;padding:11px 12px;font-size:13.5px;
   min-height:42px;border-radius:11px}
 .thumb-empty{display:grid;place-items:center;height:100%;color:#fff;font-size:13px;
@@ -125,17 +137,20 @@ section[id]{scroll-margin-top:64px}
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <div>
-      <p class="brand">BARANG YUNIK</p>
-      <p class="tagline">Kumpulan produk pilihan, pesan lewat Lazada/Shopee</p>
+    <div class="brand-block">
+      <p class="brand">BARANG <span>YUNIK</span></p>
+      <p class="tagline">Dashboard produk pilihan</p>
     </div>
-    <p class="pill">Afiliasi</p>
+    <div class="header-actions">
+      <span class="pill">Afiliasi</span>
+      <a class="btn small" href="semua.html">Semua produk</a>
+    </div>
   </div>
 </header>
 <main>
   <div class="wrap">
-  <nav class="catnav" aria-label="Kategori"><a href="#kecantikan">Kecantikan</a><a href="#pakaian">Pakaian</a><a href="#sepatu">Sepatu</a><a href="#tas-perhiasan-aksesoris">Tas, Perhiasan &amp; Aksesoris</a><a href="#elektronik-peralatan">Elektronik &amp; Peralatan</a><a href="#mainan-buku">Mainan &amp; Buku</a><a href="#bayi-anak">Bayi &amp; Anak</a><a href="#rumah-dapur-furniture">Rumah, Dapur &amp; Furniture</a><a href="#kesehatan-minuman">Kesehatan &amp; Minuman</a><a href="#otomotif">Otomotif</a><a href="#hewan">Hewan</a><a href="#terbaru">Terbaru</a><a href="#unggulan">Unggulan</a></nav>
-  <section class="cat" id="kecantikan">
+  <nav class="catnav" aria-label="Kategori"><a href="#kecantikan">Kecantikan</a><a href="#pakaian">Pakaian</a><a href="#sepatu">Sepatu</a><a href="#tas-perhiasan-aksesoris">Tas, Perhiasan &amp; Aksesoris</a><a href="#elektronik-peralatan">Elektronik &amp; Peralatan</a><a href="#mainan-buku">Mainan &amp; Buku</a><a href="#bayi-anak">Bayi &amp; Anak</a><a href="#rumah-dapur-furniture">Rumah, Dapur &amp; Furniture</a><a href="#kesehatan-minuman">Kesehatan &amp; Minuman</a><a href="#otomotif">Otomotif</a><a href="#hewan">Hewan</a><a href="#unggulan">Unggulan</a><a href="#terbaru">Terbaru</a></nav>
+  <div class="stats" aria-label="Ringkasan dashboard"><div class="stat"><div class="n">65</div><div class="l">Produk aktif</div></div><div class="stat"><div class="n">11</div><div class="l">Kategori</div></div><div class="stat"><div class="n">7</div><div class="l">Unggulan</div></div><div class="stat"><div class="n">8</div><div class="l">Terbaru</div></div>  </div>  <section class="cat" id="kecantikan">
     <div class="cat-head"><h2>Kecantikan</h2><span class="cat-count">18 produk</span></div>
     <div class="grid">
   <article class="card">
@@ -143,7 +158,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Viva Queen Perfect Stay Flawless Foundation</h2>
       <p class="price">Rp63.945</p>
-      <p class="meta">Stok: 23 · Terjual: 2</p>
+      <p class="meta"><span>Stok: 23</span><span class="sold">Terjual: 2</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f58Yk?t=p-i8OBOXK-sFPtlJ6&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -154,7 +169,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan</h2>
       <p class="price">Rp56.064</p>
-      <p class="meta">Stok: 217830 · Terjual: 32</p>
+      <p class="meta"><span>Stok: 217801</span><span class="sold">Terjual: 32</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5TKE?t=p-i8qOTLN-sFoveer&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -165,7 +180,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[SHOPEE BEAUTY AWARDS - BEST LIP MAKEUP] MAYBELLINE OFFICIAL Superstay Matte Ink Liquid Long Lasting Waterproof Matte Lipstick Lipcream Make Up Transferproof Tahan 16 Jam Vinyl Ink Lipstik Lip Gloss Liptin</h2>
       <p class="price">Rp85.000</p>
-      <p class="meta">Stok: 1 · Terjual: 237418</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 237418</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F62582411%252F1835009883&amp;goods_id=﻿1835009883" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -176,7 +191,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[NEW SHADE!] OMG Oh My Glam Coverlast Liquid Foundation - Flawless Coverage &amp; Tahan 12 Jam</h2>
       <p class="price">Rp25.900</p>
-      <p class="meta">Stok: 1 · Terjual: 47306</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 47306</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F401724234%252F14776749929&amp;goods_id=﻿14776749929" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -187,7 +202,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[Gumagrosir&#x27;s Pick] MAMA Lemon Jeruk Nipis 920 gr x2 + Giv Sabun Mandi Cair Ungu Passion Flowers &amp; Sweet Berry Pouch 800 ml x1</h2>
       <p class="price">Rp65.900</p>
-      <p class="meta">Stok: 1 · Terjual: 35826</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 35826</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F64474495%252F57219899921&amp;goods_id=﻿57219899921" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -198,7 +213,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Implora New Permanent Hair Color Semir Rambut BPOM</h2>
       <p class="price">Rp13.490</p>
-      <p class="meta">Stok: 1 · Terjual: 28611</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 28611</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F38076091%252F23904494379&amp;goods_id=﻿23904494379" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -209,7 +224,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[Hero] EMINA Moisturizer Water Gel Series Multi Skin Solution - Mencerahkan Wajah, Mengurangi Flek Hitam, Kulit Lembab, Memperkuat Skin Barrier, Mengurangi Jerawat, Kemerahan, Glowing | Mengandung Niacinamide, Vitamin C, Ceramide, Salicylic Acid, Retinol</h2>
       <p class="price">Rp43.000</p>
-      <p class="meta">Stok: 1 · Terjual: 28136</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 28136</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F63983008%252F28169257360&amp;goods_id=﻿28169257360" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -220,7 +235,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>IGOODCO (IG3110/IG3110S) Pearlescent Matte Easy Tinting Eyeshadow Book</h2>
       <p class="price">Rp126.000</p>
-      <p class="meta">Stok: 1 · Terjual: 24365</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 24365</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F1564636947%252F40054818179&amp;goods_id=﻿40054818179" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -231,7 +246,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[GRATIS 4 HADIAH] Madame Gie Always On Lip Comfort Matte - Makeup Lip Cream Matte | Smudgeproof | Transferproof | Longlasting | Double UV Filter</h2>
       <p class="price">Rp27.400</p>
-      <p class="meta">Stok: 1 · Terjual: 23959</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 23959</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F94309880%252F49508792101&amp;goods_id=﻿49508792101" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -242,7 +257,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>BEST SELLER inspired scarlet extrait de parfum 30 ml</h2>
       <p class="price">Rp7.000</p>
-      <p class="meta">Stok: 1 · Terjual: 20082</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 20082</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F1560241666%252F51458316235&amp;goods_id=﻿51458316235" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -253,7 +268,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[NEW SHADE!] OMG Coverlast Cushion 15g | High Coverage Dewy | No-Oxidize 12H I Poreless I Halus &amp; Flawless</h2>
       <p class="price">Rp74.000</p>
-      <p class="meta">Stok: 1 · Terjual: 18137</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 18137</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F401724234%252F27313579195&amp;goods_id=﻿27313579195" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -264,7 +279,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>K18 Molecular Repair Hair Oil 30ml - Strengthens, Repairs Hair, Anti-Frizz and Heat Protector in 4 Minutes</h2>
       <p class="price">Rp1.250.000</p>
-      <p class="meta">Stok: 35 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 35</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fUl7Y?t=p-i9cqGq6-sHk91W8&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -275,7 +290,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Facetology Bundling Triple Care Sunscreen Spf 30 Pa++++ 30ml &amp; Facetology Triple Care All Day Bright Cream 10Gr - Day Cream Shades Light Neutral Warm with Medium Coverage Helps Brighten</h2>
       <p class="price">Rp90.900</p>
-      <p class="meta">Stok: 579 · Terjual: 3</p>
+      <p class="meta"><span>Stok: 579</span><span class="sold">Terjual: 3</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fU6yV?t=p-iKXrSdj-s22tkMJj&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -286,7 +301,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>New! Emina Sun battle SPF 35 PA +++ ++ + acne clear CICA + allantoin airy acne soothing 50 ml-sunscreen to protect against UV rays for oily, acne-prone, sensitive skin. Light weight, no whitecast, fresh. Tested in-vivo non-acnegenic &amp; no</h2>
       <p class="price">Rp36.500</p>
-      <p class="meta">Stok: 6189 · Terjual: 2</p>
+      <p class="meta"><span>Stok: 6189</span><span class="sold">Terjual: 2</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fU6y7?t=p-i93DymK-sG35Lwa&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -297,7 +312,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Mineral Botanica First Defense t ON Twin Pack</h2>
       <p class="price">Rp59.900</p>
-      <p class="meta">Stok: 220 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 220</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F28356514%252F8359257635&amp;goods_id=﻿8359257635" target="_blank" rel="noopener">Lihat di Shopee</a>
         <a class="btn" href="https://s.lazada.co.id/s.0fUUr3?t=p-i6IDetm-sCFL0DW&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
@@ -309,7 +324,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Eucalie Hair Treatment Shampoo, Hair Loss &amp; Dandruff Treatment</h2>
       <p class="price">Rp103.550</p>
-      <p class="meta">Stok: 415 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 415</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hsq2?t=p-i7hn0gn-sGC2PfJ&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -320,7 +335,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal</h2>
       <p class="price">Rp171.000</p>
-      <p class="meta">Stok: 43 · Terjual: 7</p>
+      <p class="meta"><span>Stok: 43</span><span class="sold">Terjual: 7</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uxZE?t=p-iVuu0e-sgNlet&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -331,7 +346,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>2 in 1 Package - Natur Shampoo Ginseng 270ml &amp; Hair Tonic 90ml Anti Hair Fall - Deep Conditioning Hair Loss Treatment Tonic Shampoo Package</h2>
       <p class="price">Rp118.000</p>
-      <p class="meta">Stok: 10042 · Terjual: 2</p>
+      <p class="meta"><span>Stok: 10041</span><span class="sold">Terjual: 2</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04h4Iq?t=p-i9Wy8xk-sHePfKA&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -346,7 +361,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Greenlight Kaos Pria Lengan Pendek Regular Fit Katun Edinburgh OL-C030424</h2>
       <p class="price">Rp107.910</p>
-      <p class="meta">Stok: 174 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 174</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5mWa?t=p-i8q56KZ-sFoLocE&amp;sub_id1=lazadabot&amp;sub_id2=20261215" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -357,7 +372,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky</h2>
       <p class="price">Rp289.900</p>
-      <p class="meta">Stok: 183 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 183</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5dsk?t=p-iKYWPYB-s22u1Tq3&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -368,7 +383,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Nevada Sablon Dtf Fruit 4 Kaos Anak Perempuan 123912366</h2>
       <p class="price">Rp31.800</p>
-      <p class="meta">Stok: 6 · Terjual: 9</p>
+      <p class="meta"><span>Stok: 6</span><span class="sold">Terjual: 9</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fU6yh?t=p-iKa2FRa-s22ui0wR&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -379,7 +394,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305</h2>
       <p class="price">Rp169.000</p>
-      <p class="meta">Stok: 35 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 35</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hYJW?t=p-iKZ0il7-s22uCwlz&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -390,7 +405,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>NMR Setelan Kulot Tunik Biba Print Vol 3357</h2>
       <p class="price">Rp228.000</p>
-      <p class="meta">Stok: 1 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046rrY?t=p-i9TUxdk-sHb06GP&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -401,7 +416,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>DGM Premium Embroidered long sleeve men&#x27;s Koko shirt premium long sleeve men&#x27;s Koko shirt 011 G</h2>
       <p class="price">Rp199.000</p>
-      <p class="meta">Stok: 5862 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 5862</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GkCj?t=p-i8Bw7UM-sHiJ3vZ&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -412,7 +427,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Dgm Men&#x27;s Long Sleeve Premium Batik Shirt, Cakrawala Series 2195 Black Floral Furing Men&#x27;s Batik Shirt</h2>
       <p class="price">Rp225.000</p>
-      <p class="meta">Stok: 756 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 756</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GBe1?t=p-i8NqK9D-sFfiZvF&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -423,7 +438,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Lee Cooper Slim Fit Long Chino Logan Blue</h2>
       <p class="price">Rp299.500</p>
-      <p class="meta">Stok: 38 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 38</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04h0Ru?t=p-i8iFBNv-sFia96D&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -434,7 +449,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Dgm Men&#x27;s Koko Shirt Plain Cotton Linen Long Sleeve Combination Premium Maroon Navy Koko Kurta Malik Series 6353</h2>
       <p class="price">Rp99.000</p>
-      <p class="meta">Stok: 121 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 121</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0ffoRV?t=p-i8umMlu-sFu6xjv&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -445,7 +460,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women</h2>
       <p class="price">Rp142.500</p>
-      <p class="meta">Stok: 242 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 242</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046ngX?t=p-i9RBSp8-sHXaCwy&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -456,7 +471,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Casual Mens Sweaters</h2>
       <p class="price">Rp78.750</p>
-      <p class="meta">Stok: 9 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 9</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046Ltx?t=p-iczDA-snXeE&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -471,7 +486,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Sahiku Ares Men&#x27;s Birken Slop Sandals Casual Buckle Men&#x27;s Soft Lightweight Slip on Anti-Slip Size 39 - 43</h2>
       <p class="price">Rp259.900</p>
-      <p class="meta">Stok: 12 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 12</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5hFa?t=p-i9XVxHS-s22tadMj&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -482,7 +497,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Patris Mila women&#x27;s sandals heels/heel 3 cm</h2>
       <p class="price">Rp203.900</p>
-      <p class="meta">Stok: 2828 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 2829</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fULVw?t=p-i8t2DFk-sFrveQl&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -493,7 +508,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43</h2>
       <p class="price">Rp85.000</p>
-      <p class="meta">Stok: 5000 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 5000</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uN7p?t=p-i9WmBB9-sHeD5yd&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -504,7 +519,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Sendal Slop Pria Wanita Dewasa Sandal Selop Slip On Slop Pria Wanita Distro Keren Casual Slide Kasual Laki Laki Cowok Cewek ARF OSCAR BLACK</h2>
       <p class="price">Rp120.000</p>
-      <p class="meta">Stok: 1479 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 1479</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hFDN?t=p-i20WIKJ-sDJjO2L&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -515,7 +530,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Sepatu Kulit Sol Karet Sepatu Loafer Pria Sepatu Kasual Cowok Sepatu Sneakers Pria Dewasa Santai FREE BOX BISA COD K33</h2>
       <p class="price">Rp141.900</p>
-      <p class="meta">Stok: 184 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 184</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GTR5?t=p-i8Yb0AI-sFZaQ0r&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -526,7 +541,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black</h2>
       <p class="price">Rp341.900</p>
-      <p class="meta">Stok: 5 · Terjual: 3</p>
+      <p class="meta"><span>Stok: 5</span><span class="sold">Terjual: 3</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046CIk?t=p-i9Xugy5-sHfRSYd&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -537,7 +552,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Prayerkids Helau Series Black Suede Unisex Sneakers |   Comfortable Casual College School Shoes</h2>
       <p class="price">Rp271.000</p>
-      <p class="meta">Stok: 3996 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 3996</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uiuc?t=p-iKYjUuH-s22u4tHD&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -548,7 +563,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage</h2>
       <p class="price">Rp270.000</p>
-      <p class="meta">Stok: 1500 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 1500</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046zIt?t=p-i9T91F6-sHaWi7h&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -559,7 +574,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Loei Amelie Heels Women&#x27;s Slingback Pointed Ribbon Elegant Glossy Formal Casual 1222</h2>
       <p class="price">Rp210.000</p>
-      <p class="meta">Stok: 253 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 253</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uPWn?t=p-i9TijwI-sHbAaUY&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -570,7 +585,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>One Love Maudy Boots Latte 5 cm - Women&#x27;s Winter Boots 5cm High Korean Style</h2>
       <p class="price">Rp265.000</p>
-      <p class="meta">Stok: 4988 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 4988</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04u7c4?t=p-i8zWPJx-sFz6fSX&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -585,7 +600,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Eiger grizzly shoulder bag 5L</h2>
       <p class="price">Rp239.000</p>
-      <p class="meta">Stok: 16 · Terjual: 8</p>
+      <p class="meta"><span>Stok: 16</span><span class="sold">Terjual: 8</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fU6yT?t=p-i9WZk0E-sHdy1Tp&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -596,7 +611,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Honyan Latest Imported Women&#x27;s Bag Shasha Shoulder Bag Elegant Premium Original Branded Contemporary</h2>
       <p class="price">Rp161.800</p>
-      <p class="meta">Stok: 780 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 780</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GtYf?t=p-i8a065B-s22usL5R&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -607,7 +622,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[Special Price] Ceka Women&#x27;s Small Wallet Mini Croco Leather Card Holder Premium - Helia Card</h2>
       <p class="price">Rp102.900</p>
-      <p class="meta">Stok: 4212 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 4212</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hkvK?t=p-i8qkcsc-sG4CpSY&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -618,7 +633,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>LOVETIA Cincin Moissanit 1.0 Ct Perak 925 Sertifikat GRA BTJZ001</h2>
       <p class="price">Rp770.000</p>
-      <p class="meta">Stok: 260 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 260</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fUbwK?t=p-i8aHWO2-sGDXOTe&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -633,7 +648,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>COPPER PRIVACY MATTE Samsung S21 Ultra - Anti Gores Hydrogel | Not Tempered Glass</h2>
       <p class="price">Rp79.900</p>
-      <p class="meta">Stok: 1192 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 1192</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fUCBn?t=p-i7sXpWZ-sEmoYVT&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -644,7 +659,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>GENNEXT ANTI GORES JELLY HYDROGEL BLUE LIGHT NOKIA TAB T20 T21 10.4 INCH SCREEN PROTECTOR FULL SCREEN BLUERAY</h2>
       <p class="price">Rp70.000</p>
-      <p class="meta">Stok: 1998 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 1998</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0ffts9?t=p-i8ChoUD-sFCpPJa&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -655,7 +670,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Pulsar Gaming Mouse Accessories Superglide 2 for Logitech Gpro Superlight Black Ultra Smooth Low Friction Glass Fast Aim Stable Precision Control Easy Install Tempered Glass Controllable Speed Strong Stops</h2>
       <p class="price">Rp462.000</p>
-      <p class="meta">Stok: 5 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 5</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hRW0?t=p-i9XSDIP-sHf04Dt&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -666,7 +681,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY</h2>
       <p class="price">Rp99.000</p>
-      <p class="meta">Stok: 256 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 256</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046jsD?t=p-i6YlDhL-sCcogwb&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -677,7 +692,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Enchen Blackstone 8 Shaver IPX7 waterproof electric shaver beard Shaver</h2>
       <p class="price">Rp319.000</p>
-      <p class="meta">Stok: 311 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 311</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uKX9?t=p-i8zxtFT-sFzVueH&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -692,7 +707,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>One Family Mai NAN Ride-On Car ON g Kids M361 Kids Sit-On Scooter Den Gan Music Ride ON Twist Car</h2>
       <p class="price">Rp92.534</p>
-      <p class="meta">Stok: 5344 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 5344</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fUOok?t=p-i94lIlv-sG4yFAG&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -703,7 +718,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP</h2>
       <p class="price">Rp67.150</p>
-      <p class="meta">Stok: 134 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 134</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04ujt4?t=p-i6tkgYK-sD63GQW&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -714,7 +729,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media</h2>
       <p class="price">Rp50.900</p>
-      <p class="meta">Stok: 110 · Terjual: 3</p>
+      <p class="meta"><span>Stok: 110</span><span class="sold">Terjual: 3</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hdIs?t=p-i9YiamH-sHgVedx&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -725,7 +740,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Sticker Doll&#x27;s House Fun Pack (Over 600 Stickers)</h2>
       <p class="price">Rp145.000</p>
-      <p class="meta">Stok: 25 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 25</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04u6wx?t=p-i8vBbgb-sFuasPk&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -740,7 +755,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Cussons Baby Powder 350Gr Extra Fill 100Gr Baby Powder Gentle on the Skin</h2>
       <p class="price">Rp23.690</p>
-      <p class="meta">Stok: 118 · Terjual: 4</p>
+      <p class="meta"><span>Stok: 118</span><span class="sold">Terjual: 4</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fU6y4?t=p-i96e59g-sG75CLO&amp;sub_id1=lazadabot&amp;sub_id2=minishop" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -748,14 +763,25 @@ section[id]{scroll-margin-top:64px}
   </article>
     </div>
   </section>  <section class="cat" id="rumah-dapur-furniture">
-    <div class="cat-head"><h2>Rumah, Dapur &amp; Furniture</h2><span class="cat-count">5 produk</span></div>
+    <div class="cat-head"><h2>Rumah, Dapur &amp; Furniture</h2><span class="cat-count">6 produk</span></div>
     <div class="grid">
+  <article class="card">
+    <div class="thumb"><img src="assets/prod-6941008815.jpg" alt="Valenita Double Rubber - Single Bed Sheet Set 100X200X20 Pillow 1 (B1)" loading="lazy" decoding="async"></div>
+    <div class="card-body">
+      <h2>Valenita Double Rubber - Single Bed Sheet Set 100X200X20 Pillow 1 (B1)</h2>
+      <p class="price">Rp96.170</p>
+      <p class="meta"><span>Stok: 3074</span><span class="sold">Terjual: 1</span></p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.0f5oUw?t=p-i7ZjlT5-sELeOgf&amp;sub_id1=lazadabot&amp;sub_id2=20261215" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
   <article class="card">
     <div class="thumb"><img src="assets/prod-8704470205.jpg" alt="Ecoco Wash Cup Children - Mouthwash Cup Toothbrush Holder Ca NGK Ir Bathroom Toothbrush Cup" loading="lazy" decoding="async"></div>
     <div class="card-body">
       <h2>Ecoco Wash Cup Children - Mouthwash Cup Toothbrush Holder Ca NGK Ir Bathroom Toothbrush Cup</h2>
       <p class="price">Rp51.000</p>
-      <p class="meta">Stok: 81 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 81</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f590s?t=p-i9V54Kj-sHcNbWW&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -766,7 +792,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Antbox Transparent Versatile 6-Box Stackable Wardrobe 1 Gan Tun Gan Minimalist Wardrobe</h2>
       <p class="price">Rp1.114.530</p>
-      <p class="meta">Stok: 514 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 514</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5VpL?t=p-i8Q5dTL-sFUxHOY&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -777,7 +803,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Sprei katun  motif blooming tulips. aesthetic anti geser king size sprei double|sprei queen LP</h2>
       <p class="price">Rp87.000</p>
-      <p class="meta">Stok: 60066 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 60066</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uVh6?t=p-i8uTKkA-sFtiNBb&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -788,7 +814,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Corkcicle Go Cup XL 32oz - Lover</h2>
       <p class="price">Rp729.000</p>
-      <p class="meta">Stok: 86 · Terjual: 3</p>
+      <p class="meta"><span>Stok: 86</span><span class="sold">Terjual: 3</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uuWb?t=p-i939BcJ-sG2wVcZ&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -799,7 +825,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005</h2>
       <p class="price">Rp1.225.000</p>
-      <p class="meta">Stok: 206 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 206</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046EFC?t=p-i7rE6R7-sElJ0BG&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -814,7 +840,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>ITO EN Oi Ocha Family 3 pcs Ukuran 300 ml 1 pc, 500 ml 1 pc dan 1000 ml 1 pc - Teh Antioksidan Sehat</h2>
       <p class="price">Rp51.500</p>
-      <p class="meta">Stok: 33277 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 33277</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f57GC?t=p-i91nyOf-sG1XaTX&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -825,7 +851,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Medicine semen leaking-medicine valve valve leakage semen up to go out alone-Herb moringa leaf Atasi valve Mani leak Proof-medicine retaining valve semen leaking keloreena original capsule medicine sperm safe</h2>
       <p class="price">Rp103.000</p>
-      <p class="meta">Stok: 749579 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 749579</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04u2Zg?t=p-i7nmJGv-sEgpxFj&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -836,7 +862,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health</h2>
       <p class="price">Rp86.802</p>
-      <p class="meta">Stok: 99998 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 99998</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046uCS?t=p-i97SwA1-sG8LGVQ&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -851,7 +877,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Sensor CKP 4 Kaki Aerox 155 Lama New Lexi Nmax Baru 155 Spul Sepul Spull Spol Spool Startor Stator</h2>
       <p class="price">Rp101.790</p>
-      <p class="meta">Stok: 118 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 118</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hTwP?t=p-i8hvc7u-sFiE6JG&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -862,7 +888,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan</h2>
       <p class="price">Rp72.680</p>
-      <p class="meta">Stok: 50 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 50</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GXuk?t=p-i8aVU81-sFaWJUq&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -877,7 +903,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Olive Care Pembersih Bulu Kucing/Anjing POCKET ROLLER 2in1 Mini Size Dua Sisi Stiker Roll &amp; Sikat</h2>
       <p class="price">Rp63.240</p>
-      <p class="meta">Stok: 8939 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 8939</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04OZAk?t=p-i8SDurx-sFXmNcN&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -889,7 +915,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[SHOPEE BEAUTY AWARDS - BEST LIP MAKEUP] MAYBELLINE OFFICIAL Superstay Matte Ink Liquid Long Lasting Waterproof Matte Lipstick Lipcream Make Up Transferproof Tahan 16 Jam Vinyl Ink Lipstik Lip Gloss Liptin</h2>
       <p class="price">Rp85.000</p>
-      <p class="meta">Stok: 1 · Terjual: 237418</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 237418</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F62582411%252F1835009883&amp;goods_id=﻿1835009883" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -899,7 +925,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[NEW SHADE!] OMG Oh My Glam Coverlast Liquid Foundation - Flawless Coverage &amp; Tahan 12 Jam</h2>
       <p class="price">Rp25.900</p>
-      <p class="meta">Stok: 1 · Terjual: 47306</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 47306</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F401724234%252F14776749929&amp;goods_id=﻿14776749929" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -909,7 +935,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[Gumagrosir&#x27;s Pick] MAMA Lemon Jeruk Nipis 920 gr x2 + Giv Sabun Mandi Cair Ungu Passion Flowers &amp; Sweet Berry Pouch 800 ml x1</h2>
       <p class="price">Rp65.900</p>
-      <p class="meta">Stok: 1 · Terjual: 35826</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 35826</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F64474495%252F57219899921&amp;goods_id=﻿57219899921" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -919,7 +945,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Implora New Permanent Hair Color Semir Rambut BPOM</h2>
       <p class="price">Rp13.490</p>
-      <p class="meta">Stok: 1 · Terjual: 28611</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 28611</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F38076091%252F23904494379&amp;goods_id=﻿23904494379" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -929,7 +955,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[Hero] EMINA Moisturizer Water Gel Series Multi Skin Solution - Mencerahkan Wajah, Mengurangi Flek Hitam, Kulit Lembab, Memperkuat Skin Barrier, Mengurangi Jerawat, Kemerahan, Glowing | Mengandung Niacinamide, Vitamin C, Ceramide, Salicylic Acid, Retinol</h2>
       <p class="price">Rp43.000</p>
-      <p class="meta">Stok: 1 · Terjual: 28136</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 28136</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F63983008%252F28169257360&amp;goods_id=﻿28169257360" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -939,7 +965,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>IGOODCO (IG3110/IG3110S) Pearlescent Matte Easy Tinting Eyeshadow Book</h2>
       <p class="price">Rp126.000</p>
-      <p class="meta">Stok: 1 · Terjual: 24365</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 24365</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F1564636947%252F40054818179&amp;goods_id=﻿40054818179" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
@@ -949,27 +975,37 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[GRATIS 4 HADIAH] Madame Gie Always On Lip Comfort Matte - Makeup Lip Cream Matte | Smudgeproof | Transferproof | Longlasting | Double UV Filter</h2>
       <p class="price">Rp27.400</p>
-      <p class="meta">Stok: 1 · Terjual: 23959</p>
+      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 23959</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F94309880%252F49508792101&amp;goods_id=﻿49508792101" target="_blank" rel="noopener">Lihat di Shopee</a>
       </div>
     </div>
   </article>  </section>  <p class="section-label" id="terbaru">Terbaru</p>  <section class="grid" aria-label="Produk terbaru">  <article class="card">
+    <div class="thumb"><img src="assets/prod-6941008815.jpg" alt="Valenita Double Rubber - Single Bed Sheet Set 100X200X20 Pillow 1 (B1)" loading="eager" decoding="async" fetchpriority="high"></div>
+    <div class="card-body">
+      <h2>Valenita Double Rubber - Single Bed Sheet Set 100X200X20 Pillow 1 (B1)</h2>
+      <p class="price">Rp96.170</p>
+      <p class="meta"><span>Stok: 3074</span><span class="sold">Terjual: 1</span></p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.0f5oUw?t=p-i7ZjlT5-sELeOgf&amp;sub_id1=lazadabot&amp;sub_id2=20261215" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>  <article class="card">
     <div class="thumb"><img src="assets/prod-8098648107.jpg" alt="Greenlight Kaos Pria Lengan Pendek Regular Fit Katun Edinburgh OL-C030424" loading="eager" decoding="async" fetchpriority="high"></div>
     <div class="card-body">
       <h2>Greenlight Kaos Pria Lengan Pendek Regular Fit Katun Edinburgh OL-C030424</h2>
       <p class="price">Rp107.910</p>
-      <p class="meta">Stok: 174 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 174</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5mWa?t=p-i8q56KZ-sFoLocE&amp;sub_id1=lazadabot&amp;sub_id2=20261215" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>  <article class="card">
-    <div class="thumb"><img src="assets/prod-8704470205.jpg" alt="Ecoco Wash Cup Children - Mouthwash Cup Toothbrush Holder Ca NGK Ir Bathroom Toothbrush Cup" loading="eager" decoding="async" fetchpriority="high"></div>
+    <div class="thumb"><img src="assets/prod-8704470205.jpg" alt="Ecoco Wash Cup Children - Mouthwash Cup Toothbrush Holder Ca NGK Ir Bathroom Toothbrush Cup" loading="lazy" decoding="async"></div>
     <div class="card-body">
       <h2>Ecoco Wash Cup Children - Mouthwash Cup Toothbrush Holder Ca NGK Ir Bathroom Toothbrush Cup</h2>
       <p class="price">Rp51.000</p>
-      <p class="meta">Stok: 81 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 81</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f590s?t=p-i9V54Kj-sHcNbWW&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -979,7 +1015,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Viva Queen Perfect Stay Flawless Foundation</h2>
       <p class="price">Rp63.945</p>
-      <p class="meta">Stok: 23 · Terjual: 2</p>
+      <p class="meta"><span>Stok: 23</span><span class="sold">Terjual: 2</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f58Yk?t=p-i8OBOXK-sFPtlJ6&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -989,7 +1025,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>ITO EN Oi Ocha Family 3 pcs Ukuran 300 ml 1 pc, 500 ml 1 pc dan 1000 ml 1 pc - Teh Antioksidan Sehat</h2>
       <p class="price">Rp51.500</p>
-      <p class="meta">Stok: 33277 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 33277</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f57GC?t=p-i91nyOf-sG1XaTX&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -999,7 +1035,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Sahiku Ares Men&#x27;s Birken Slop Sandals Casual Buckle Men&#x27;s Soft Lightweight Slip on Anti-Slip Size 39 - 43</h2>
       <p class="price">Rp259.900</p>
-      <p class="meta">Stok: 12 · Terjual: 0</p>
+      <p class="meta"><span>Stok: 12</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5hFa?t=p-i9XVxHS-s22tadMj&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -1009,7 +1045,7 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>[ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan</h2>
       <p class="price">Rp56.064</p>
-      <p class="meta">Stok: 217830 · Terjual: 32</p>
+      <p class="meta"><span>Stok: 217801</span><span class="sold">Terjual: 32</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5TKE?t=p-i8qOTLN-sFoveer&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
@@ -1019,22 +1055,12 @@ section[id]{scroll-margin-top:64px}
     <div class="card-body">
       <h2>Antbox Transparent Versatile 6-Box Stackable Wardrobe 1 Gan Tun Gan Minimalist Wardrobe</h2>
       <p class="price">Rp1.114.530</p>
-      <p class="meta">Stok: 514 · Terjual: 1</p>
+      <p class="meta"><span>Stok: 514</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5VpL?t=p-i8Q5dTL-sFUxHOY&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
-  </article>  <article class="card">
-    <div class="thumb"><img src="assets/prod-18832776779.jpg" alt="Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky" loading="lazy" decoding="async"></div>
-    <div class="card-body">
-      <h2>Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky</h2>
-      <p class="price">Rp289.900</p>
-      <p class="meta">Stok: 183 · Terjual: 0</p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.0f5dsk?t=p-iKYWPYB-s22u1Tq3&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  </section>  <p class="all-link"><a href="semua.html">Lihat semua produk (64) →</a></p>  </div>
+  </article>  </section>  <p class="all-link"><a href="semua.html">Lihat semua produk (65) →</a></p>  </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
