@@ -82,8 +82,9 @@ main{padding:18px 0 44px}
 @media(min-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1120px){.grid{grid-template-columns:repeat(4,1fr)}}
-section[id]{scroll-margin-top:12px}
-.catnav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 2px;scrollbar-width:none;-ms-overflow-style:none}
+section[id]{scroll-margin-top:64px}
+.catnav{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 0;
+  background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none;-ms-overflow-style:none}
 .catnav::-webkit-scrollbar{display:none}
 .catnav a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;background:#fff;
   color:#4b4b45;text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--line);
@@ -133,6 +134,7 @@ section[id]{scroll-margin-top:12px}
 </header>
 <main>
   <div class="wrap">
+  <nav class="catnav" aria-label="Kategori"><a href="#terbaru">Terbaru</a><a href="#unggulan">Unggulan</a><a href="#kecantikan">Kecantikan</a><a href="#pakaian">Pakaian</a><a href="#sepatu">Sepatu</a><a href="#tas-perhiasan-aksesoris">Tas, Perhiasan &amp; Aksesoris</a><a href="#elektronik-peralatan">Elektronik &amp; Peralatan</a><a href="#mainan-buku">Mainan &amp; Buku</a><a href="#bayi-anak">Bayi &amp; Anak</a><a href="#rumah-dapur-furniture">Rumah, Dapur &amp; Furniture</a><a href="#kesehatan-minuman">Kesehatan &amp; Minuman</a><a href="#otomotif">Otomotif</a><a href="#hewan">Hewan</a></nav>
   <section class="hero">
     <div class="hero-media"><img src="assets/prod-1835009883.jpg" alt="[SHOPEE BEAUTY AWARDS - BEST LIP MAKEUP] MAYBELLINE OFFICIAL Superstay Matte Ink Liquid Long Lasting Waterproof Matte Lipstick Lipcream Make Up Transferproof Tahan 16 Jam Vinyl Ink Lipstik Lip Gloss Liptin" loading="eager" decoding="async" fetchpriority="high"></div>
     <div class="hero-body">
@@ -285,8 +287,7 @@ section[id]{scroll-margin-top:12px}
         <a class="btn" href="https://s.lazada.co.id/s.0f5dsk?t=p-iKYWPYB-s22u1Tq3&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
-  </article>  </section>  <nav class="catnav" aria-label="Kategori"><a href="#terbaru">Terbaru</a><a href="#unggulan">Unggulan</a><a href="#kecantikan">Kecantikan</a><a href="#pakaian">Pakaian</a><a href="#sepatu">Sepatu</a><a href="#tas-perhiasan-aksesoris">Tas, Perhiasan &amp; Aksesoris</a><a href="#elektronik-peralatan">Elektronik &amp; Peralatan</a><a href="#mainan-buku">Mainan &amp; Buku</a><a href="#bayi-anak">Bayi &amp; Anak</a><a href="#rumah-dapur-furniture">Rumah, Dapur &amp; Furniture</a><a href="#kesehatan-minuman">Kesehatan &amp; Minuman</a><a href="#otomotif">Otomotif</a><a href="#hewan">Hewan</a></nav>
-  <section class="cat" id="kecantikan">
+  </article>  </section>  <section class="cat" id="kecantikan">
     <div class="cat-head"><h2>Kecantikan</h2><span class="cat-count">9 produk</span></div>
     <div class="grid">
   <article class="card">
