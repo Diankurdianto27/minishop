@@ -36,6 +36,7 @@ jobs:
       - name: Build
         run: python3 tools/minishop_build.py
       - name: Simpan catalog ke repo data
+        continue-on-error: true
         run: |
           cp state/minishop_catalog.json data-repo/data/
           cp state/minishop_views.json data-repo/data/ 2>/dev/null || true
