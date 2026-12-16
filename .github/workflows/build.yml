@@ -35,6 +35,18 @@ jobs:
           touch .env
       - name: Build
         run: python3 tools/minishop_build.py
+      - name: Simpan catalog ke repo data
+        run: |
+          cp state/minishop_catalog.json data-repo/data/
+          cp state/minishop_views.json data-repo/data/ 2>/dev/null || true
+          cd data-repo
+          git config user.email 'minishop@local'
+          git config user.name 'Minishop'
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -q -m "catalog $(date -u +%FT%TZ)"
+            git push -q origin HEAD:main
+          fi
       - name: Siapkan _site
         run: |
           mkdir -p _site
