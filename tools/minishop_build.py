@@ -665,7 +665,7 @@ section[id]{scroll-margin-top:64px}
 .card:hover{box-shadow:0 10px 24px rgba(23,23,23,.08);transform:translateY(-2px)}
 .card .btn{width:100%;margin-top:8px;padding:11px 12px;font-size:13.5px;
   min-height:42px;border-radius:11px}
-.buy-links{gap:6px}.buy-links .btn,.buy-links .btn-lg{flex:1 1 100%;width:auto}
+.buy-links{gap:6px}.buy-links .btn,.buy-links .btn-lg{flex:1 1 100%;width:auto;white-space:nowrap;font-size:12.5px;padding-left:8px;padding-right:8px}
 .thumb-empty{display:grid;place-items:center;height:100%;color:#fff;font-size:13px;
   background:linear-gradient(135deg,#3a3a3a,#111)}
 .site-footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 28px}

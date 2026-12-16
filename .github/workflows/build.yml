@@ -1,5 +1,5 @@
 name: Build minishop
-# pemicu: rebuild tombol buy-links sama besar
+# pemicu: tombol buy-links satu baris sama tinggi
 # Build terjadwal tiap jam; data dari repo privat minishop-data.
 
 on:
