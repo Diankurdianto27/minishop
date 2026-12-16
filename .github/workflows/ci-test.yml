@@ -1,0 +1,21 @@
+name: CI test
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ci-test.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Siapkan Python
+        run: python3 --version
+      - name: Validasi halaman
+        run: |
+          test -f index.html && echo "OK index.html ada"
+          echo "kartu: $(grep -o 'class="card"' index.html | wc -l)"
+          echo "img http: $(grep -o 'src="http' index.html | wc -l)"
+          echo "img assets: $(grep -o 'src="assets/' index.html | wc -l)"
