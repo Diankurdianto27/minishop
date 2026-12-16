@@ -1336,8 +1336,8 @@ def main():
             yt_map[pid] = vid
     ledger = {}
     sumber_map = {}
-    for path, label in ((BOT, "Lazada"), (DISCOVERY, "Lazada"),
-                       (ACCESSTRADE_LEDGER, "AccessTrade")):
+    for path, label in ((BOT, "Lazada"), (DISCOVERY, "Lazada")):
+        # AccessTrade = sumber link saja, bukan produk (produk dari Lazada)
         for r in read_jsonl(path):
             pid = str(r.get("pid") or "")
             if pid and pid not in ledger:
