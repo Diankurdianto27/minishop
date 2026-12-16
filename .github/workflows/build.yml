@@ -1,5 +1,5 @@
 name: Build minishop
-# pemicu: tombol Lazada otomatis dari ledger
+# pemicu: rebuild sinkron data 2026-12-16T15:27:30Z
 # Build terjadwal tiap jam; data dari repo privat minishop-data.
 
 on:
