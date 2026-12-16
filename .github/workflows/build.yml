@@ -1,5 +1,5 @@
 name: Build minishop
-# pemicu: tombol buy-links satu baris sama tinggi
+# pemicu: rebuild sinkron data 2026-12-16T10:08:14Z
 # Build terjadwal tiap jam; data dari repo privat minishop-data.
 
 on:
