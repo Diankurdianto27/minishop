@@ -1,5 +1,5 @@
 name: Build minishop
-# pemicu: rebuild setelah data tiktok multi-link tersinkron
+# pemicu: rebuild setelah data tokopedia multi-link tersinkron
 # Build terjadwal tiap jam; data dari repo privat minishop-data.
 
 on:
