@@ -1,4 +1,5 @@
 name: Build minishop
+# Build terjadwal tiap jam; data dari repo privat minishop-data.
 
 on:
   push:
