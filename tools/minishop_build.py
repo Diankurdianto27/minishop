@@ -1341,6 +1341,11 @@ def main():
         for r in read_jsonl(path):
             pid = str(r.get("pid") or "")
             if pid and pid not in ledger:
+                if r.get("link"):
+                    links0 = r.get("links") if isinstance(r.get("links"), dict) else {}
+                    if not links0.get("lazada"):
+                        links0["lazada"] = r["link"]
+                        r["links"] = links0
                 ledger[pid] = r
                 sumber_map[pid] = label
 
