@@ -1,5 +1,5 @@
 name: Build minishop
-# pemicu: rebuild setelah data tokopedia multi-link tersinkron
+# pemicu: rebuild tombol buy-links sama besar
 # Build terjadwal tiap jam; data dari repo privat minishop-data.
 
 on:
