@@ -1,0 +1,52 @@
+name: Build minishop
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Diankurdianto27/minishop-data
+          path: data-repo
+          ssh-key: ${{ secrets.DATA_SSH_KEY }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Siapkan state dari repo data
+        run: |
+          mkdir -p state
+          cp data-repo/data/* state/
+          touch .env
+      - name: Build
+        run: python3 tools/minishop_build.py
+      - name: Siapkan _site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp semua.html _site/ 2>/dev/null || true
+          if [ -d assets ]; then cp -r assets _site/; fi
+          ls -la _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
