@@ -1297,6 +1297,7 @@ def platform_links(b):
         ("shopee", "Lihat di Shopee"),
         ("lazada", "Lihat di Lazada"),
         ("tiktok", "Lihat di TikTok"),
+        ("tokopedia", "Lihat di Tokopedia"),
     ):
         url = raw.get(key)
         if url:
