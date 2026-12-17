@@ -1,5 +1,5 @@
 name: Build minishop
-# pemicu: rebuild sinkron data 2026-12-17T17:30:19Z
+# pemicu: rebuild sinkron data 2026-12-17T18:30:39Z
 # Build terjadwal tiap jam; data dari repo privat minishop-data.
 
 on:
