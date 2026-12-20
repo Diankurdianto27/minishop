@@ -1449,7 +1449,9 @@ def main():
 
     parts.append(f'  <p class="all-link"><a href="semua.html">Lihat semua produk ({len(active)}) →</a></p>')
     parts.append(FOOTER)
-    main_doc = "".join(parts)
+    _info = (f"<!-- build-info ts={int(time.time())} ledger={len(ledger)} "
+                 f"catalog={len(cat['selected'])} active={len(active)} -->")
+    main_doc = _info + "".join(parts)
 
     # "semua": satu halaman, semua produk dikelompokkan per kategori, terbaru dulu
     all_parts = [PAGE_HEAD,
