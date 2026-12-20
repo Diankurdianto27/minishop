@@ -24,6 +24,7 @@ ASSETS = MINI_DIR / "assets"
 YT = os.path.join(BASE, "state", "lazada_yt_ledger.jsonl")
 BOT = os.path.join(BASE, "state", "lazada_bot_ledger.jsonl")
 DISCOVERY = os.path.join(BASE, "state", "lazada_discovery_ledger.jsonl")
+EXTRA = os.path.join(BASE, "state", "lazada_yt_extra_ledger.jsonl")
 OUT = MINI_DIR / "index.html"
 ENV = os.path.join(BASE, ".env")
 VIEWS_CACHE = os.path.join(BASE, "state", "minishop_views.json")
@@ -1336,7 +1337,7 @@ def main():
             yt_map[pid] = vid
     ledger = {}
     sumber_map = {}
-    for path, label in ((BOT, "Lazada"), (DISCOVERY, "Lazada")):
+    for path, label in ((BOT, "Lazada"), (DISCOVERY, "Lazada"), (EXTRA, "Lazada")):
         # AccessTrade = sumber link saja, bukan produk (produk dari Lazada)
         for r in read_jsonl(path):
             pid = str(r.get("pid") or "")
