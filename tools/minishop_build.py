@@ -1349,6 +1349,15 @@ def main():
                 ledger[pid] = r
                 sumber_map[pid] = label
 
+    # Hanya produk Lazada: buang listing AccessTrade/Shopee yang mungkin
+    # terbawa ledger (first-wins) supaya tidak ikut di-upload ke minishop.
+    def _is_lazada(r):
+        return "lazada" in str(r.get("link") or "").lower()
+
+    _before = len(ledger)
+    ledger = {p: r for p, r in ledger.items() if _is_lazada(r)}
+    print(f"minishop: ledger non-Lazada dibuang {_before - len(ledger)} -> {len(ledger)}")
+
     pool, _ok = ensure_pool()
     items = pool.get("items") if isinstance(pool, dict) else None
     if not items:
@@ -1361,9 +1370,6 @@ def main():
         return
 
     pool_items = {str(k): v for k, v in items.items() if isinstance(v, dict)}
-    acq_feed = read_json(ACCESSTRADE_FEED, {})
-    if isinstance(acq_feed, dict) and isinstance(acq_feed.get("items"), dict):
-        pool_items.update({str(k): v for k, v in acq_feed["items"].items() if isinstance(v, dict)})
     zero_pids = stock_zero_pids(pool_items)
     packaging = packaging_pids(pool_items)
     pool = build_pool(ledger, pool_items, yt_map)
@@ -1372,6 +1378,12 @@ def main():
         return
 
     cat = load_catalog()
+    # Katalog hanya produk Lazada (langsung padankan dengan ledger hasil filter).
+    _keep = {str(p) for p in ledger}
+    _sel_before = len(cat.get("selected") or [])
+    cat["selected"] = [x for x in (cat.get("selected") or [])
+                       if str(x.get("pid") or "") in _keep]
+    print(f"minishop: catalog non-Lazada dibuang {_sel_before - len(cat['selected'])} -> {len(cat['selected'])}")
     sel, _rem, _seen, changes = reconcile(
         pool, cat, time.time(), zero_pids=zero_pids, packaging_pids=packaging
     )
