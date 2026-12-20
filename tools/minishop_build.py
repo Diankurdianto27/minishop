@@ -1373,6 +1373,10 @@ def main():
     zero_pids = stock_zero_pids(pool_items)
     packaging = packaging_pids(pool_items)
     pool = build_pool(ledger, pool_items, yt_map)
+    # Hanya produk yang sudah punya video YouTube
+    _pool_all = len(pool)
+    pool = {p: it for p, it in pool.items() if it.get("video")}
+    print(f"minishop: tanpa video dibuang {_pool_all - len(pool)} -> {len(pool)}")
     if not pool:
         print("minishop: tidak ada produk valid di pool; build dibatalkan")
         return
@@ -1384,6 +1388,11 @@ def main():
     cat["selected"] = [x for x in (cat.get("selected") or [])
                        if str(x.get("pid") or "") in _keep]
     print(f"minishop: catalog non-Lazada dibuang {_sel_before - len(cat['selected'])} -> {len(cat['selected'])}")
+    _video_pids = {str(p) for p in pool}
+    _cat_video_before = len(cat["selected"])
+    cat["selected"] = [x for x in cat["selected"]
+                       if str(x.get("pid") or "") in _video_pids]
+    print(f"minishop: catalog tanpa video dibuang {_cat_video_before - len(cat['selected'])} -> {len(cat['selected'])}")
     sel, _rem, _seen, changes = reconcile(
         pool, cat, time.time(), zero_pids=zero_pids, packaging_pids=packaging
     )
@@ -1450,7 +1459,8 @@ def main():
     parts.append(f'  <p class="all-link"><a href="semua.html">Lihat semua produk ({len(active)}) →</a></p>')
     parts.append(FOOTER)
     _info = (f"<!-- build-info ts={int(time.time())} ledger={len(ledger)} "
-                 f"catalog={len(cat['selected'])} active={len(active)} -->")
+                 f"catalog={len(cat['selected'])} active={len(active)} "
+                 f"video={len(pool)} -->")
     main_doc = _info + "".join(parts)
 
     # "semua": satu halaman, semua produk dikelompokkan per kategori, terbaru dulu
