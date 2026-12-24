@@ -488,7 +488,8 @@ def card_html(b, vid, img, video_url, eager=False, badge=None):
     else:
         thumb = f'<div class="thumb">{inner}{badge_html}</div>'
     return (
-        f'  <article class="card" data-pid="{pid_attr}">\n'
+        f'  <article class="card" data-pid="{pid_attr}" '
+        f'data-name="{html.escape(str(b.get("nama") or "Produk"), quote=True)}">\n'
         f'    {thumb}\n'
         '    <div class="card-body">\n'
         f'      <h2>{name}</h2>\n'
@@ -667,6 +668,15 @@ section[id]{scroll-margin-top:64px}
   background:linear-gradient(135deg,#3a3a3a,#111)}
 .site-footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 28px}
 .site-footer p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.searchbar{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.search-input{flex:1 1 auto;min-width:0;height:46px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;padding:0 14px;font:inherit;font-size:15px;color:var(--ink)}
+.search-input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(208,42,42,.12)}
+.search-status{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.search-empty{margin:18px 0;text-align:center;padding:28px 16px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;color:var(--muted)}
+.is-hidden{display:none!important}
+@media(max-width:520px){.searchbar{flex-wrap:wrap}.search-status{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
 """
 
@@ -699,15 +709,65 @@ PAGE_HEAD = """<!doctype html>
 </header>
 <main>
   <div class="wrap">
+    <div class="searchbar" role="search">
+      <input id="minishop-search" class="search-input" type="search" placeholder="Cari produk..." autocomplete="off" aria-label="Cari produk">
+      <span class="search-status" id="search-status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="search-empty" id="search-empty" hidden></div>
 """
 
-FOOTER = """  </div>
+FOOTER = r"""  </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <p>Mini shop.</p>
   </div>
 </footer>
+<script>
+(function () {
+  var input = document.getElementById('minishop-search');
+  if (!input) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  var status = document.getElementById('search-status');
+  var empty = document.getElementById('search-empty');
+  var featured = document.getElementById('unggulan-grid');
+  var latest = document.getElementById('terbaru-grid');
+  var total = cards.filter(function (c) { return c.closest('.cat'); }).length;
+
+  function apply() {
+    var q = input.value.trim();
+    var terms = q ? q.toLowerCase().split(/\s+/) : [];
+    var shown = 0;
+    cards.forEach(function (card) {
+      var cat = card.closest('.cat');
+      var hay = ((card.getAttribute('data-name') || '') + ' ' +
+                 (cat ? cat.getAttribute('data-cat') || '' : '')).toLowerCase();
+      var hit = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      card.classList.toggle('is-hidden', !hit);
+      if (hit && cat) shown++;
+    });
+    cats.forEach(function (cat) {
+      cat.classList.toggle('is-hidden', q !== '' && !cat.querySelector('.card:not(.is-hidden)'));
+    });
+    if (featured) featured.classList.toggle('is-hidden', q !== '');
+    if (latest) latest.classList.toggle('is-hidden', q !== '');
+    if (status) status.textContent = q ? (shown + ' dari ' + total + ' produk') : '';
+    if (empty) {
+      empty.hidden = !(q !== '' && shown === 0);
+      if (q !== '' && shown === 0) {
+        empty.textContent = 'Tidak ada produk untuk “' + q + '”.';
+      }
+    }
+  }
+
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; apply(); }
+  });
+  apply();
+})();
+</script>
 </body>
 </html>
 """
@@ -1276,7 +1336,8 @@ def cat_section_html(name, pids, pool, added_map, eager=False):
         cards.append(card_html(norm_item(pid, pool, added_map.get(pid, 0)),
                                it["video"], img, video_url, eager=(eager and i < 4)))
     return (
-        f'  <section class="cat" id="{html.escape(cat_slug(name), quote=True)}">\n'
+        f'  <section class="cat" id="{html.escape(cat_slug(name), quote=True)}" '
+        f'data-cat="{html.escape(name, quote=True)}">\n'
         f'    <div class="cat-head"><h2>{html.escape(name)}</h2>'
         f'<span class="cat-count">{len(pids)} produk</span></div>\n'
         '    <div class="grid">\n' + "\n".join(cards) + '\n    </div>\n'
@@ -1437,7 +1498,7 @@ def main():
 
     # unggulan: 7 terlaris
     parts.append('  <p class="section-label" id="unggulan">Unggulan · Terjual terbanyak</p>')
-    parts.append('  <section class="grid" aria-label="Unggulan">')
+    parts.append('  <section class="grid" id="unggulan-grid" aria-label="Unggulan">')
     for i, pid in enumerate(ranked[:7]):
         parts.append(card_html(item(pid), pool[pid]["video"], photo(pid),
                                video_url(pid), eager=(i < 2), badge="Terlaris"))
@@ -1447,7 +1508,7 @@ def main():
     terbaru = sorted(active,
                     key=lambda p: (-item(p)["tambah"], -item(p)["sold"], p))[:8]
     parts.append('  <p class="section-label" id="terbaru">Terbaru</p>')
-    parts.append('  <section class="grid" aria-label="Produk terbaru">')
+    parts.append('  <section class="grid" id="terbaru-grid" aria-label="Produk terbaru">')
     for i, pid in enumerate(terbaru):
         parts.append(card_html(item(pid), pool[pid]["video"], photo(pid),
                                video_url(pid), eager=(i < 2)))
