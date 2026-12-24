@@ -1,5 +1,5 @@
 name: Build minishop
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 # Build terjadwal tiap jam; data dari repo privat minishop-data.
 
 on:
@@ -70,22 +70,22 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild sinkron data 2026-12-24T00:00:47Z
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
 
-# pemicu: rebuild 2026-12-24 (sembunyikan Stok/Terjual)
+# pemicu: rebuild sinkron data 2026-12-24T12:20:39Z
