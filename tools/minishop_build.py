@@ -481,9 +481,11 @@ def card_html(b, vid, img, video_url, eager=False, badge=None):
         badge_html = f'<span class="{cls}">{html.escape(badge)}</span>'
     if vid and video_url:
         thumb = (
-            f'<a class="thumb" href="{html.escape(video_url, quote=True)}" target="_blank" rel="noopener" '
+            f'<a class="thumb" href="{html.escape(video_url, quote=True)}" '
+            f'data-video-id="{html.escape(str(vid), quote=True)}" '
+            f'target="_blank" rel="noopener" '
             f'aria-label="Tonton video: {name}">{inner}{badge_html}'
-            '<span class="play"><span aria-hidden="true">▶</span> Video</span></a>'
+            '<span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>'
         )
     else:
         thumb = f'<div class="thumb">{inner}{badge_html}</div>'
@@ -514,10 +516,13 @@ def hero_html(b, vid, img, video_url, eager=True):
     if vid and video_url:
         media += (
             f'<a class="play play-hero" href="{html.escape(video_url, quote=True)}" '
+            f'data-video-id="{html.escape(str(vid), quote=True)}" '
             f'target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Tonton video</a>'
         )
         video_btn = (
-            f'<a class="text-link" href="{html.escape(video_url, quote=True)}" target="_blank" rel="noopener">'
+            f'<a class="text-link" href="{html.escape(video_url, quote=True)}" '
+            f'data-video-id="{html.escape(str(vid), quote=True)}" '
+            f'target="_blank" rel="noopener">'
             '<span aria-hidden="true">▶</span> Tonton video pembelian</a>'
         )
     return (
@@ -666,6 +671,18 @@ section[id]{scroll-margin-top:64px}
 .buy-links{gap:6px}.buy-links .btn,.buy-links .btn-lg{flex:1 1 100%;width:auto;white-space:nowrap;font-size:12.5px;padding-left:8px;padding-right:8px}
 .thumb-empty{display:grid;place-items:center;height:100%;color:#fff;font-size:13px;
   background:linear-gradient(135deg,#3a3a3a,#111)}
+.video-dialog{border:0;padding:0;background:transparent;max-width:min(960px,92vw);width:100%}
+.video-dialog::backdrop{background:rgba(0,0,0,.72)}
+.video-dialog-box{position:relative;background:#111;border-radius:16px;overflow:hidden}
+.video-frame{position:relative;aspect-ratio:16/9;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-close{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border:0;
+  border-radius:50%;background:rgba(0,0,0,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.video-close:hover{background:rgba(0,0,0,.9)}
+.video-fallback{display:block;text-align:center;padding:12px 16px;color:#fff;text-decoration:none;
+  font-size:14px;background:#111}
+.video-fallback:hover{background:#1b1b1b}
+@media(max-width:520px){.video-dialog{max-width:94vw}}
 .site-footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 28px}
 .site-footer p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
 .searchbar{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
@@ -723,6 +740,17 @@ FOOTER = r"""  </div>
     <p>Mini shop.</p>
   </div>
 </footer>
+<dialog class="video-dialog" id="video-dialog" aria-label="Pemain video">
+  <div class="video-dialog-box">
+    <button type="button" class="video-close" id="video-close" aria-label="Tutup video">×</button>
+    <div class="video-frame">
+      <iframe id="video-iframe" title="Video produk" src="about:blank"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <a class="video-fallback" id="video-fallback" href="#" target="_blank" rel="noopener">Buka di YouTube</a>
+  </div>
+</dialog>
 <script>
 (function () {
   var input = document.getElementById('minishop-search');
@@ -762,6 +790,34 @@ FOOTER = r"""  </div>
     if (e.key === 'Escape') { input.value = ''; apply(); }
   });
   apply();
+})();
+</script>
+<script>
+(function () {
+  var dialog = document.getElementById('video-dialog');
+  var iframe = document.getElementById('video-iframe');
+  var fallback = document.getElementById('video-fallback');
+  var close = document.getElementById('video-close');
+  if (!dialog || !iframe || !close) return;
+  close.addEventListener('click', function () { dialog.close(); });
+  fallback.addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('close', function () { iframe.src = 'about:blank'; });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest ? e.target.closest('[data-video-id]') : null;
+    if (!trigger) return;
+    var id = trigger.getAttribute('data-video-id');
+    if (!id) return;
+    e.preventDefault();
+    if (typeof dialog.showModal !== 'function') {
+      window.open(trigger.href, '_blank', 'noopener');
+      return;
+    }
+    if (!dialog.open) dialog.showModal();
+    iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?rel=0&autoplay=1';
+    fallback.href = trigger.getAttribute('href') || ('https://youtu.be/' + id);
+    dialog.setAttribute('aria-label', trigger.getAttribute('aria-label') || 'Pemain video');
+  });
 })();
 </script>
 </body>

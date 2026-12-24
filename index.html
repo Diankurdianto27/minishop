@@ -1,4 +1,4 @@
-<!-- build-info ts=1797774805 ledger=84 catalog=53 active=53 video=53 --><!doctype html>
+<!-- build-info ts=1798119021 ledger=127 catalog=72 active=72 video=75 --><!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -140,8 +140,29 @@ section[id]{scroll-margin-top:64px}
 .buy-links{gap:6px}.buy-links .btn,.buy-links .btn-lg{flex:1 1 100%;width:auto;white-space:nowrap;font-size:12.5px;padding-left:8px;padding-right:8px}
 .thumb-empty{display:grid;place-items:center;height:100%;color:#fff;font-size:13px;
   background:linear-gradient(135deg,#3a3a3a,#111)}
+.video-dialog{border:0;padding:0;background:transparent;max-width:min(960px,92vw);width:100%}
+.video-dialog::backdrop{background:rgba(0,0,0,.72)}
+.video-dialog-box{position:relative;background:#111;border-radius:16px;overflow:hidden}
+.video-frame{position:relative;aspect-ratio:16/9;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-close{position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border:0;
+  border-radius:50%;background:rgba(0,0,0,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.video-close:hover{background:rgba(0,0,0,.9)}
+.video-fallback{display:block;text-align:center;padding:12px 16px;color:#fff;text-decoration:none;
+  font-size:14px;background:#111}
+.video-fallback:hover{background:#1b1b1b}
+@media(max-width:520px){.video-dialog{max-width:94vw}}
 .site-footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 28px}
 .site-footer p{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.searchbar{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.search-input{flex:1 1 auto;min-width:0;height:46px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;padding:0 14px;font:inherit;font-size:15px;color:var(--ink)}
+.search-input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(208,42,42,.12)}
+.search-status{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.search-empty{margin:18px 0;text-align:center;padding:28px 16px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;color:var(--muted)}
+.is-hidden{display:none!important}
+@media(max-width:520px){.searchbar{flex-wrap:wrap}.search-status{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
 
 </style>
@@ -160,39 +181,51 @@ section[id]{scroll-margin-top:64px}
 </header>
 <main>
   <div class="wrap">
-  <nav class="catnav" aria-label="Kategori"><a href="#kecantikan-perawatan">Kecantikan &amp; Perawatan</a><a href="#fashion-aksesoris">Fashion &amp; Aksesoris</a><a href="#rumah-dapur-elektronik">Rumah, Dapur &amp; Elektronik</a><a href="#kesehatan-makanan">Kesehatan &amp; Makanan</a><a href="#bayi-mainan-buku">Bayi, Mainan &amp; Buku</a><a href="#lainnya">Lainnya</a><a href="#unggulan">Unggulan</a><a href="#terbaru">Terbaru</a></nav>
-  <div class="stats" aria-label="Ringkasan dashboard"><div class="stat"><div class="n">53</div><div class="l">Produk aktif</div></div><div class="stat"><div class="n">6</div><div class="l">Kategori</div></div><div class="stat"><div class="n">7</div><div class="l">Unggulan</div></div><div class="stat"><div class="n">8</div><div class="l">Terbaru</div></div>  </div>  <section class="cat" id="kecantikan-perawatan">
+    <div class="searchbar" role="search">
+      <input id="minishop-search" class="search-input" type="search" placeholder="Cari produk..." autocomplete="off" aria-label="Cari produk">
+      <span class="search-status" id="search-status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="search-empty" id="search-empty" hidden></div>
+  <nav class="catnav" aria-label="Kategori"><a href="#kecantikan-perawatan">Kecantikan &amp; Perawatan</a><a href="#fashion-aksesoris">Fashion &amp; Aksesoris</a><a href="#rumah-dapur-elektronik">Rumah, Dapur &amp; Elektronik</a><a href="#kesehatan-makanan">Kesehatan &amp; Makanan</a><a href="#bayi-mainan-buku">Bayi, Mainan &amp; Buku</a><a href="#lainnya">Lainnya</a></nav>
+  <section class="cat" id="kecantikan-perawatan" data-cat="Kecantikan &amp; Perawatan">
     <div class="cat-head"><h2>Kecantikan &amp; Perawatan</h2><span class="cat-count">7 produk</span></div>
     <div class="grid">
-  <article class="card" data-pid="7686410650">
-    <a class="thumb" href="https://youtu.be/5VmRFAOV9Hs" target="_blank" rel="noopener" aria-label="Tonton video: Viva Queen Perfect Stay Flawless Foundation"><img src="https://id-live-01.slatic.net/p/999c97ea7365320e4ffd4555b73f4ec5.png" alt="Viva Queen Perfect Stay Flawless Foundation" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8270710443" data-name="Clone Libra Edp - 60 ml (Women&#x27;s Perfume)">
+    <a class="thumb" href="https://youtu.be/2-xZjO1VQ7c" data-video-id="2-xZjO1VQ7c" target="_blank" rel="noopener" aria-label="Tonton video: Clone Libra Edp - 60 ml (Women&#x27;s Perfume)"><img src="https://id-live-01.slatic.net/p/20180e8c378cee6a1525cb0bf23ac556.png" alt="Clone Libra Edp - 60 ml (Women&#x27;s Perfume)" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
-      <h2>Viva Queen Perfect Stay Flawless Foundation</h2>
-      <p class="price">Rp63.945</p>
-      <p class="meta"><span>Stok: 22</span><span class="sold">Terjual: 2</span></p>
+      <h2>Clone Libra Edp - 60 ml (Women&#x27;s Perfume)</h2>
+      <p class="price">Rp298.000</p>
       <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.0f58Yk?t=p-i8OBOXK-sFPtlJ6&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
+        <a class="btn" href="https://s.lazada.co.id/s.05mLqB?t=p-i91j3bX-sG1U1Qk&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8103264801">
-    <a class="thumb" href="https://youtu.be/pnoHVVw4vjM" target="_blank" rel="noopener" aria-label="Tonton video: [ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan"><img src="https://id-live-01.slatic.net/p/1ee7d9ef8a14d622d8464da988bb3c57.png" alt="[ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8715566320" data-name="Vibrant Glamour Retinol Pro-Xylane Ampoule Serum Triple Layer Concentrate &amp; Anti-Aging &amp; Firming">
+    <a class="thumb" href="https://youtu.be/pGBds5mfLd4" data-video-id="pGBds5mfLd4" target="_blank" rel="noopener" aria-label="Tonton video: Vibrant Glamour Retinol Pro-Xylane Ampoule Serum Triple Layer Concentrate &amp; Anti-Aging &amp; Firming"><img src="https://id-live-01.slatic.net/p/3f2938cff9ccc3d0e28ec36ae756dc3f.jpg" alt="Vibrant Glamour Retinol Pro-Xylane Ampoule Serum Triple Layer Concentrate &amp; Anti-Aging &amp; Firming" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Vibrant Glamour Retinol Pro-Xylane Ampoule Serum Triple Layer Concentrate &amp; Anti-Aging &amp; Firming</h2>
+      <p class="price">Rp199.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05N5DU?t=p-i9VpcwK-sHd9R3C&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8103264801" data-name="[ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan">
+    <a class="thumb" href="https://youtu.be/pnoHVVw4vjM" data-video-id="pnoHVVw4vjM" target="_blank" rel="noopener" aria-label="Tonton video: [ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan"><img src="https://id-live-01.slatic.net/p/1ee7d9ef8a14d622d8464da988bb3c57.png" alt="[ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>[ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan</h2>
-      <p class="price">Rp51.840</p>
-      <p class="meta"><span>Stok: 204398</span><span class="sold">Terjual: 50</span></p>
+      <p class="price">Rp50.220</p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5TKE?t=p-i8qOTLN-sFoveer&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/wl9SIeEb" target="_blank" rel="noopener">Lihat di TikTok</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="5766026522">
-    <a class="thumb" href="https://youtu.be/0JrMrZ6Mg3M" target="_blank" rel="noopener" aria-label="Tonton video: Mineral Botanica First Defense t ON Twin Pack"><img src="https://id-live-01.slatic.net/p/c8aab9a96a29979dbe2f37cb549a61dc.jpg" alt="Mineral Botanica First Defense t ON Twin Pack" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="5766026522" data-name="Mineral Botanica First Defense t ON Twin Pack">
+    <a class="thumb" href="https://youtu.be/0JrMrZ6Mg3M" data-video-id="0JrMrZ6Mg3M" target="_blank" rel="noopener" aria-label="Tonton video: Mineral Botanica First Defense t ON Twin Pack"><img src="https://id-live-01.slatic.net/p/c8aab9a96a29979dbe2f37cb549a61dc.jpg" alt="Mineral Botanica First Defense t ON Twin Pack" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Mineral Botanica First Defense t ON Twin Pack</h2>
       <p class="price">Rp59.900</p>
-      <p class="meta"><span>Stok: 191</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://atid.me/adv.php?rk=00qc0p001uis&amp;url=https%3A%2F%2Fs.shopee.co.id%2Fan_redir%3F%26affiliate_id%3D11146330000%26sub_id%3D%7Bpsn%7D-%7Bclickid%7D-%7Bpublisher_site_url%7D-%7Bcampaign%7D-%26origin_link%3Dhttps%253A%252F%252Fshopee.co.id%252Funiversal-link%252Fproduct%252F28356514%252F8359257635&amp;goods_id=﻿8359257635" target="_blank" rel="noopener">Lihat di Shopee</a>
         <a class="btn" href="https://s.lazada.co.id/s.0fUUr3?t=p-i6IDetm-sCFL0DW&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
@@ -201,34 +234,31 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7059992997">
-    <a class="thumb" href="https://youtu.be/TETDcses99w" target="_blank" rel="noopener" aria-label="Tonton video: Eucalie Hair Treatment Shampoo, Hair Loss &amp; Dandruff Treatment"><img src="https://id-live-01.slatic.net/p/ac18b5ffbf0c6e6f33dad85ee2a938db.jpg" alt="Eucalie Hair Treatment Shampoo, Hair Loss &amp; Dandruff Treatment" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7059992997" data-name="Eucalie Hair Treatment Shampoo, Hair Loss &amp; Dandruff Treatment">
+    <a class="thumb" href="https://youtu.be/TETDcses99w" data-video-id="TETDcses99w" target="_blank" rel="noopener" aria-label="Tonton video: Eucalie Hair Treatment Shampoo, Hair Loss &amp; Dandruff Treatment"><img src="https://id-live-01.slatic.net/p/ac18b5ffbf0c6e6f33dad85ee2a938db.jpg" alt="Eucalie Hair Treatment Shampoo, Hair Loss &amp; Dandruff Treatment" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Eucalie Hair Treatment Shampoo, Hair Loss &amp; Dandruff Treatment</h2>
       <p class="price">Rp103.550</p>
-      <p class="meta"><span>Stok: 415</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hsq2?t=p-i7hn0gn-sGC2PfJ&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7840276854">
-    <a class="thumb" href="https://youtu.be/humRrdUHMIo" target="_blank" rel="noopener" aria-label="Tonton video: Sepatu Kulit Sol Karet Sepatu Loafer Pria Sepatu Kasual Cowok Sepatu Sneakers Pria Dewasa Santai FREE BOX BISA COD K33"><img src="https://id-live-01.slatic.net/p/698a7829a988a9d89499727460bdd0a8.jpg" alt="Sepatu Kulit Sol Karet Sepatu Loafer Pria Sepatu Kasual Cowok Sepatu Sneakers Pria Dewasa Santai FREE BOX BISA COD K33" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7840276854" data-name="Sepatu Kulit Sol Karet Sepatu Loafer Pria Sepatu Kasual Cowok Sepatu Sneakers Pria Dewasa Santai FREE BOX BISA COD K33">
+    <a class="thumb" href="https://youtu.be/humRrdUHMIo" data-video-id="humRrdUHMIo" target="_blank" rel="noopener" aria-label="Tonton video: Sepatu Kulit Sol Karet Sepatu Loafer Pria Sepatu Kasual Cowok Sepatu Sneakers Pria Dewasa Santai FREE BOX BISA COD K33"><img src="https://id-live-01.slatic.net/p/698a7829a988a9d89499727460bdd0a8.jpg" alt="Sepatu Kulit Sol Karet Sepatu Loafer Pria Sepatu Kasual Cowok Sepatu Sneakers Pria Dewasa Santai FREE BOX BISA COD K33" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Sepatu Kulit Sol Karet Sepatu Loafer Pria Sepatu Kasual Cowok Sepatu Sneakers Pria Dewasa Santai FREE BOX BISA COD K33</h2>
       <p class="price">Rp141.900</p>
-      <p class="meta"><span>Stok: 184</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GTR5?t=p-i8Yb0AI-sFZaQ0r&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="471628088">
-    <a class="thumb" href="https://youtu.be/_XKgbDd6MjQ" target="_blank" rel="noopener" aria-label="Tonton video: Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal"><img src="https://id-live-01.slatic.net/p/8955851a3ed0934f2ed90dfc90af2ecc.png" alt="Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="471628088" data-name="Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal">
+    <a class="thumb" href="https://youtu.be/_XKgbDd6MjQ" data-video-id="_XKgbDd6MjQ" target="_blank" rel="noopener" aria-label="Tonton video: Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal"><img src="https://id-live-01.slatic.net/p/8955851a3ed0934f2ed90dfc90af2ecc.png" alt="Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal</h2>
       <p class="price">Rp135.000</p>
-      <p class="meta"><span>Stok: 43</span><span class="sold">Terjual: 7</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uxZE?t=p-iVuu0e-sgNlet&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/WZ5d1btl" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -236,71 +266,155 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8732372376">
-    <a class="thumb" href="https://youtu.be/cYsjJGw1krU" target="_blank" rel="noopener" aria-label="Tonton video: 2 in 1 Package - Natur Shampoo Ginseng 270ml &amp; Hair Tonic 90ml Anti Hair Fall - Deep Conditioning Hair Loss Treatment Tonic Shampoo Package"><img src="https://id-live-01.slatic.net/p/b917bed2bc1bc00e862a4722f9d1be5f.jpg" alt="2 in 1 Package - Natur Shampoo Ginseng 270ml &amp; Hair Tonic 90ml Anti Hair Fall - Deep Conditioning Hair Loss Treatment Tonic Shampoo Package" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    </div>
+  </section>  <section class="cat" id="fashion-aksesoris" data-cat="Fashion &amp; Aksesoris">
+    <div class="cat-head"><h2>Fashion &amp; Aksesoris</h2><span class="cat-count">34 produk</span></div>
+    <div class="grid">
+  <article class="card" data-pid="18834733651" data-name="(Egsus) Koko Hoody Jubah 1-5 Years Children&#x27;s Short Sleeves Gamis Jubah Children&#x27;s Hoody Jubah Dark Gray">
+    <a class="thumb" href="https://youtu.be/Z0jDzRyZGoY" data-video-id="Z0jDzRyZGoY" target="_blank" rel="noopener" aria-label="Tonton video: (Egsus) Koko Hoody Jubah 1-5 Years Children&#x27;s Short Sleeves Gamis Jubah Children&#x27;s Hoody Jubah Dark Gray"><img src="https://id-live-01.slatic.net/p/df6ffe00122ae2532e24ffda533c778f.jpg" alt="(Egsus) Koko Hoody Jubah 1-5 Years Children&#x27;s Short Sleeves Gamis Jubah Children&#x27;s Hoody Jubah Dark Gray" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
-      <h2>2 in 1 Package - Natur Shampoo Ginseng 270ml &amp; Hair Tonic 90ml Anti Hair Fall - Deep Conditioning Hair Loss Treatment Tonic Shampoo Package</h2>
-      <p class="price">Rp118.000</p>
-      <p class="meta"><span>Stok: 10019</span><span class="sold">Terjual: 2</span></p>
+      <h2>(Egsus) Koko Hoody Jubah 1-5 Years Children&#x27;s Short Sleeves Gamis Jubah Children&#x27;s Hoody Jubah Dark Gray</h2>
+      <p class="price">Rp79.000</p>
       <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.04h4Iq?t=p-i9Wy8xk-sHePfKA&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
+        <a class="btn" href="https://s.lazada.co.id/s.05mJ2u?t=p-iKYeccd-s22u2nEl&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-    </div>
-  </section>  <section class="cat" id="fashion-aksesoris">
-    <div class="cat-head"><h2>Fashion &amp; Aksesoris</h2><span class="cat-count">24 produk</span></div>
-    <div class="grid">
-  <article class="card" data-pid="7944356363">
-    <a class="thumb" href="https://youtu.be/xDbs6EXEVTw" target="_blank" rel="noopener" aria-label="Tonton video: NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )"><img src="https://sg-test-11.slatic.net/p/b09fde7b0de0c2ed85d002bb9b8bb577.jpg" alt="NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7944356363" data-name="NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )">
+    <a class="thumb" href="https://youtu.be/xDbs6EXEVTw" data-video-id="xDbs6EXEVTw" target="_blank" rel="noopener" aria-label="Tonton video: NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )"><img src="https://sg-test-11.slatic.net/p/b09fde7b0de0c2ed85d002bb9b8bb577.jpg" alt="NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )</h2>
       <p class="price">Rp252.000</p>
-      <p class="meta"><span>Stok: 2</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.052dAX?t=p-i8fdi03-sFfesTE&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7226996996">
-    <a class="thumb" href="https://youtu.be/1k6o1XxET8E" target="_blank" rel="noopener" aria-label="Tonton video: A Pair of Collection Yuki Mules for Women 3 cm"><img src="https://id-live-01.slatic.net/p/b98d3f6017c14236f0bc41c2d17e72c1.jpg" alt="A Pair of Collection Yuki Mules for Women 3 cm" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8388184238" data-name="SAHIKU - Kayla Kids Sandal Anak Perempuan || Sendal Casual platfom Anak Perempuan">
+    <a class="thumb" href="https://youtu.be/xaDXq53F9-U" data-video-id="xaDXq53F9-U" target="_blank" rel="noopener" aria-label="Tonton video: SAHIKU - Kayla Kids Sandal Anak Perempuan || Sendal Casual platfom Anak Perempuan"><img src="https://sg-test-11.slatic.net/p/7e4ea525d8b9fb5b6852ae54afc0bcc0.jpg" alt="SAHIKU - Kayla Kids Sandal Anak Perempuan || Sendal Casual platfom Anak Perempuan" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
-      <h2>A Pair of Collection Yuki Mules for Women 3 cm</h2>
-      <p class="price">Rp219.000</p>
-      <p class="meta"><span>Stok: 99</span><span class="sold">Terjual: 0</span></p>
+      <h2>SAHIKU - Kayla Kids Sandal Anak Perempuan || Sendal Casual platfom Anak Perempuan</h2>
+      <p class="price">Rp229.900</p>
       <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.05XAMy?t=p-i7t5k3g-sEnT64R&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+        <a class="btn" href="https://s.lazada.co.id/s.05N7kR?t=p-i99fxuA-sGBPCPs&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7430010044">
-    <a class="thumb" href="https://youtu.be/4IaqHTwGYGY" target="_blank" rel="noopener" aria-label="Tonton video: SEPASANG COLLECTION Nancy Mules Wanita 3cm"><img src="https://id-live-01.slatic.net/p/a3fb678758d51fe1328b5e29ca3ab8df.jpg" alt="SEPASANG COLLECTION Nancy Mules Wanita 3cm" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>SEPASANG COLLECTION Nancy Mules Wanita 3cm</h2>
-      <p class="price">Rp209.000</p>
-      <p class="meta"><span>Stok: 71</span><span class="sold">Terjual: 0</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.05XCU0?t=p-i86pZ1g-sF6b4BS&amp;sub_id1=lazadabot&amp;sub_id2=20261218" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-pid="8729520959">
-    <a class="thumb" href="https://youtu.be/UTyNWktBqZI" target="_blank" rel="noopener" aria-label="Tonton video: Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43"><img src="https://id-live-01.slatic.net/p/00ff65a55e81fe7242d67e600837a776.jpg" alt="Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8729520959" data-name="Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43">
+    <a class="thumb" href="https://youtu.be/UTyNWktBqZI" data-video-id="UTyNWktBqZI" target="_blank" rel="noopener" aria-label="Tonton video: Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43"><img src="https://id-live-01.slatic.net/p/00ff65a55e81fe7242d67e600837a776.jpg" alt="Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43</h2>
       <p class="price">Rp85.000</p>
-      <p class="meta"><span>Stok: 5000</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uN7p?t=p-i9WmBB9-sHeD5yd&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8740430622">
-    <a class="thumb" href="https://youtu.be/ikwAXOr2AdU" target="_blank" rel="noopener" aria-label="Tonton video: Sahiku Ares Men&#x27;s Birken Slop Sandals Casual Buckle Men&#x27;s Soft Lightweight Slip on Anti-Slip Size 39 - 43"><img src="https://sg-test-11.slatic.net/p/905a9eddb222ce6122daa8bc19d3e191.jpg" alt="Sahiku Ares Men&#x27;s Birken Slop Sandals Casual Buckle Men&#x27;s Soft Lightweight Slip on Anti-Slip Size 39 - 43" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8755166580" data-name="Urban Exchange Jane Dress Blue/Tusi midi dress Brokat festive Natal">
+    <a class="thumb" href="https://youtu.be/t1UYN9QFcZI" data-video-id="t1UYN9QFcZI" target="_blank" rel="noopener" aria-label="Tonton video: Urban Exchange Jane Dress Blue/Tusi midi dress Brokat festive Natal"><img src="https://sg-test-11.slatic.net/p/422cece9ab5e374c7ee537de1b15d213.jpg" alt="Urban Exchange Jane Dress Blue/Tusi midi dress Brokat festive Natal" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Urban Exchange Jane Dress Blue/Tusi midi dress Brokat festive Natal</h2>
+      <p class="price">Rp624.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05NmgO?t=p-i9YVmmC-sHgGRFe&amp;sub_id1=lazadabot&amp;sub_id2=20261220" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8767800832" data-name="Dgm Men&#x27;s Flannel Shirt Sanghai Collar Koko Long Sleeve Premium Flannel Men&#x27;s Long Flannel Shirt Plaid Shirt Modern Fit Flannel Shirt Gray Black Plaid Orange Stripes Abiyan Series 3075">
+    <a class="thumb" href="https://youtu.be/9OGTaJHKw8E" data-video-id="9OGTaJHKw8E" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Men&#x27;s Flannel Shirt Sanghai Collar Koko Long Sleeve Premium Flannel Men&#x27;s Long Flannel Shirt Plaid Shirt Modern Fit Flannel Shirt Gray Black Plaid Orange Stripes Abiyan Series 3075"><img src="https://id-live-01.slatic.net/p/531e07c1e48f202171d6f98e37a08e90.jpg" alt="Dgm Men&#x27;s Flannel Shirt Sanghai Collar Koko Long Sleeve Premium Flannel Men&#x27;s Long Flannel Shirt Plaid Shirt Modern Fit Flannel Shirt Gray Black Plaid Orange Stripes Abiyan Series 3075" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Dgm Men&#x27;s Flannel Shirt Sanghai Collar Koko Long Sleeve Premium Flannel Men&#x27;s Long Flannel Shirt Plaid Shirt Modern Fit Flannel Shirt Gray Black Plaid Orange Stripes Abiyan Series 3075</h2>
+      <p class="price">Rp169.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05N9XS?t=p-i9ZMnWS-sHh8l7p&amp;sub_id1=lazadabot&amp;sub_id2=20261220" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8813044557" data-name="Le Bianca 211 25-03 Official Women&#x27;s Wedge Sandals |   Comfortable to Wear, 4.5cm Heels in Ivory and Khaki">
+    <a class="thumb" href="https://youtu.be/F7azYQykd1A" data-video-id="F7azYQykd1A" target="_blank" rel="noopener" aria-label="Tonton video: Le Bianca 211 25-03 Official Women&#x27;s Wedge Sandals |   Comfortable to Wear, 4.5cm Heels in Ivory and Khaki"><img src="https://id-live-01.slatic.net/p/c94f52627c40a4623166e033a2231cfa.jpg" alt="Le Bianca 211 25-03 Official Women&#x27;s Wedge Sandals |   Comfortable to Wear, 4.5cm Heels in Ivory and Khaki" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Le Bianca 211 25-03 Official Women&#x27;s Wedge Sandals |   Comfortable to Wear, 4.5cm Heels in Ivory and Khaki</h2>
+      <p class="price">Rp221.926</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05NcFe?t=p-i9cQdTx-sHjm6gN&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="6528506467" data-name="Dgm Men&#x27;s Plain Cigarette Premium Short Sleeve Shirt |   Modern Fit, Cool &amp; Comfortable |   Army Kaynen Series 1171">
+    <a class="thumb" href="https://youtu.be/8mKF2u5vNdo" data-video-id="8mKF2u5vNdo" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Men&#x27;s Plain Cigarette Premium Short Sleeve Shirt |   Modern Fit, Cool &amp; Comfortable |   Army Kaynen Series 1171"><img src="https://id-live-01.slatic.net/p/643788ffd6b87f69a8227035d37e3384.jpg" alt="Dgm Men&#x27;s Plain Cigarette Premium Short Sleeve Shirt |   Modern Fit, Cool &amp; Comfortable |   Army Kaynen Series 1171" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Dgm Men&#x27;s Plain Cigarette Premium Short Sleeve Shirt |   Modern Fit, Cool &amp; Comfortable |   Army Kaynen Series 1171</h2>
+      <p class="price">Rp165.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05Neid?t=p-i77owlP-s22v91fS&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="6792812233" data-name="Amazeus Boram women&#x27;s sandals 3 cm heel strap slop sandals">
+    <a class="thumb" href="https://youtu.be/ha4WkfUK6Hs" data-video-id="ha4WkfUK6Hs" target="_blank" rel="noopener" aria-label="Tonton video: Amazeus Boram women&#x27;s sandals 3 cm heel strap slop sandals"><img src="https://id-live-01.slatic.net/p/d7a1ad0ddfd04a73a0696be4d4b015e0.jpg" alt="Amazeus Boram women&#x27;s sandals 3 cm heel strap slop sandals" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Amazeus Boram women&#x27;s sandals 3 cm heel strap slop sandals</h2>
+      <p class="price">Rp108.750</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05mGIj?t=p-i7Phwld-sE3xZYF&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="7226996996" data-name="A Pair of Collection Yuki Mules for Women 3 cm">
+    <a class="thumb" href="https://youtu.be/1k6o1XxET8E" data-video-id="1k6o1XxET8E" target="_blank" rel="noopener" aria-label="Tonton video: A Pair of Collection Yuki Mules for Women 3 cm"><img src="https://id-live-01.slatic.net/p/b98d3f6017c14236f0bc41c2d17e72c1.jpg" alt="A Pair of Collection Yuki Mules for Women 3 cm" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>A Pair of Collection Yuki Mules for Women 3 cm</h2>
+      <p class="price">Rp219.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05XAMy?t=p-i7t5k3g-sEnT64R&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="7430010044" data-name="SEPASANG COLLECTION Nancy Mules Wanita 3cm">
+    <a class="thumb" href="https://youtu.be/4IaqHTwGYGY" data-video-id="4IaqHTwGYGY" target="_blank" rel="noopener" aria-label="Tonton video: SEPASANG COLLECTION Nancy Mules Wanita 3cm"><img src="https://id-live-01.slatic.net/p/a3fb678758d51fe1328b5e29ca3ab8df.jpg" alt="SEPASANG COLLECTION Nancy Mules Wanita 3cm" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>SEPASANG COLLECTION Nancy Mules Wanita 3cm</h2>
+      <p class="price">Rp209.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05XCU0?t=p-i86pZ1g-sF6b4BS&amp;sub_id1=lazadabot&amp;sub_id2=20261218" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="7938825" data-name="Mens Vest Outfit">
+    <a class="thumb" href="https://youtu.be/9rJ3ery1lx0" data-video-id="9rJ3ery1lx0" target="_blank" rel="noopener" aria-label="Tonton video: Mens Vest Outfit"><img src="https://id-live-01.slatic.net/p/20cbb753fc427b4b1614a8aa056e4932.jpg" alt="Mens Vest Outfit" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Mens Vest Outfit</h2>
+      <p class="price">Rp90.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05NZrG?t=p-iXJFZ-sF0HKuK&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8344070540" data-name="A Pair of Collection Marion Mules Women&#x27;s Heels with 5 cm Heels">
+    <a class="thumb" href="https://youtu.be/r19MSUkhpwA" data-video-id="r19MSUkhpwA" target="_blank" rel="noopener" aria-label="Tonton video: A Pair of Collection Marion Mules Women&#x27;s Heels with 5 cm Heels"><img src="https://id-live-01.slatic.net/p/cd4e90470f064bf044ef07a7d920b51b.jpg" alt="A Pair of Collection Marion Mules Women&#x27;s Heels with 5 cm Heels" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>A Pair of Collection Marion Mules Women&#x27;s Heels with 5 cm Heels</h2>
+      <p class="price">Rp229.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05NgI6?t=p-i96gruu-sG7AM9o&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8741124199" data-name="Yltd-card holder motif">
+    <a class="thumb" href="https://youtu.be/sueveqlfPAs" data-video-id="sueveqlfPAs" target="_blank" rel="noopener" aria-label="Tonton video: Yltd-card holder motif"><img src="https://id-live-01.slatic.net/p/d538820c1dc83e6bc294d0273508ad0e.jpg" alt="Yltd-card holder motif" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Yltd-card holder motif</h2>
+      <p class="price">Rp59.900</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.056nsZ?t=p-i9XYriB-sHf6HrR&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8740430622" data-name="Sahiku Ares Men&#x27;s Birken Slop Sandals Casual Buckle Men&#x27;s Soft Lightweight Slip on Anti-Slip Size 39 - 43">
+    <a class="thumb" href="https://youtu.be/ikwAXOr2AdU" data-video-id="ikwAXOr2AdU" target="_blank" rel="noopener" aria-label="Tonton video: Sahiku Ares Men&#x27;s Birken Slop Sandals Casual Buckle Men&#x27;s Soft Lightweight Slip on Anti-Slip Size 39 - 43"><img src="https://sg-test-11.slatic.net/p/905a9eddb222ce6122daa8bc19d3e191.jpg" alt="Sahiku Ares Men&#x27;s Birken Slop Sandals Casual Buckle Men&#x27;s Soft Lightweight Slip on Anti-Slip Size 39 - 43" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Sahiku Ares Men&#x27;s Birken Slop Sandals Casual Buckle Men&#x27;s Soft Lightweight Slip on Anti-Slip Size 39 - 43</h2>
       <p class="price">Rp259.900</p>
-      <p class="meta"><span>Stok: 12</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5hFa?t=p-i9XVxHS-s22tadMj&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/oV9Fz9R3" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -308,23 +422,21 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8142288740">
-    <a class="thumb" href="https://youtu.be/nEXT0J03uCk" target="_blank" rel="noopener" aria-label="Tonton video: Patris Mila women&#x27;s sandals heels/heel 3 cm"><img src="https://id-live-01.slatic.net/p/889342f7bec1c28e207dff29b46a9db1.jpg" alt="Patris Mila women&#x27;s sandals heels/heel 3 cm" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8142288740" data-name="Patris Mila women&#x27;s sandals heels/heel 3 cm">
+    <a class="thumb" href="https://youtu.be/nEXT0J03uCk" data-video-id="nEXT0J03uCk" target="_blank" rel="noopener" aria-label="Tonton video: Patris Mila women&#x27;s sandals heels/heel 3 cm"><img src="https://id-live-01.slatic.net/p/889342f7bec1c28e207dff29b46a9db1.jpg" alt="Patris Mila women&#x27;s sandals heels/heel 3 cm" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Patris Mila women&#x27;s sandals heels/heel 3 cm</h2>
       <p class="price">Rp229.000</p>
-      <p class="meta"><span>Stok: 3143</span><span class="sold">Terjual: 3</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fULVw?t=p-i8t2DFk-sFrveQl&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8108544674">
-    <a class="thumb" href="https://youtu.be/CcsGlz-fr50" target="_blank" rel="noopener" aria-label="Tonton video: [Special Price] Ceka Women&#x27;s Small Wallet Mini Croco Leather Card Holder Premium - Helia Card"><img src="https://id-live-01.slatic.net/p/2d2c839f85df4537fc283f882ff1e66c.jpg" alt="[Special Price] Ceka Women&#x27;s Small Wallet Mini Croco Leather Card Holder Premium - Helia Card" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8108544674" data-name="[Special Price] Ceka Women&#x27;s Small Wallet Mini Croco Leather Card Holder Premium - Helia Card">
+    <a class="thumb" href="https://youtu.be/CcsGlz-fr50" data-video-id="CcsGlz-fr50" target="_blank" rel="noopener" aria-label="Tonton video: [Special Price] Ceka Women&#x27;s Small Wallet Mini Croco Leather Card Holder Premium - Helia Card"><img src="https://id-live-01.slatic.net/p/2d2c839f85df4537fc283f882ff1e66c.jpg" alt="[Special Price] Ceka Women&#x27;s Small Wallet Mini Croco Leather Card Holder Premium - Helia Card" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>[Special Price] Ceka Women&#x27;s Small Wallet Mini Croco Leather Card Holder Premium - Helia Card</h2>
       <p class="price">Rp53.900</p>
-      <p class="meta"><span>Stok: 4470</span><span class="sold">Terjual: 2</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hkvK?t=p-i8qkcsc-sG4CpSY&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/4gR7kuvj" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -332,12 +444,11 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7861034137">
-    <a class="thumb" href="https://youtu.be/Y_RRUV2wx8s" target="_blank" rel="noopener" aria-label="Tonton video: Honyan Latest Imported Women&#x27;s Bag Shasha Shoulder Bag Elegant Premium Original Branded Contemporary"><img src="https://id-live-01.slatic.net/p/dd6da715d96ebb68aa70da6a45fda11c.jpg" alt="Honyan Latest Imported Women&#x27;s Bag Shasha Shoulder Bag Elegant Premium Original Branded Contemporary" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7861034137" data-name="Honyan Latest Imported Women&#x27;s Bag Shasha Shoulder Bag Elegant Premium Original Branded Contemporary">
+    <a class="thumb" href="https://youtu.be/Y_RRUV2wx8s" data-video-id="Y_RRUV2wx8s" target="_blank" rel="noopener" aria-label="Tonton video: Honyan Latest Imported Women&#x27;s Bag Shasha Shoulder Bag Elegant Premium Original Branded Contemporary"><img src="https://id-live-01.slatic.net/p/dd6da715d96ebb68aa70da6a45fda11c.jpg" alt="Honyan Latest Imported Women&#x27;s Bag Shasha Shoulder Bag Elegant Premium Original Branded Contemporary" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Honyan Latest Imported Women&#x27;s Bag Shasha Shoulder Bag Elegant Premium Original Branded Contemporary</h2>
       <p class="price">Rp161.800</p>
-      <p class="meta"><span>Stok: 748</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GtYf?t=p-i8a065B-s22usL5R&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/WWTVYERr" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -345,34 +456,31 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="1839962611">
-    <a class="thumb" href="https://youtu.be/eW1g5b2ujEo" target="_blank" rel="noopener" aria-label="Tonton video: Sendal Slop Pria Wanita Dewasa Sandal Selop Slip On Slop Pria Wanita Distro Keren Casual Slide Kasual Laki Laki Cowok Cewek ARF OSCAR BLACK"><img src="https://id-live-01.slatic.net/p/d13438a2a867ce8e7a04055576c57605.jpg" alt="Sendal Slop Pria Wanita Dewasa Sandal Selop Slip On Slop Pria Wanita Distro Keren Casual Slide Kasual Laki Laki Cowok Cewek ARF OSCAR BLACK" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="1839962611" data-name="Sendal Slop Pria Wanita Dewasa Sandal Selop Slip On Slop Pria Wanita Distro Keren Casual Slide Kasual Laki Laki Cowok Cewek ARF OSCAR BLACK">
+    <a class="thumb" href="https://youtu.be/eW1g5b2ujEo" data-video-id="eW1g5b2ujEo" target="_blank" rel="noopener" aria-label="Tonton video: Sendal Slop Pria Wanita Dewasa Sandal Selop Slip On Slop Pria Wanita Distro Keren Casual Slide Kasual Laki Laki Cowok Cewek ARF OSCAR BLACK"><img src="https://id-live-01.slatic.net/p/d13438a2a867ce8e7a04055576c57605.jpg" alt="Sendal Slop Pria Wanita Dewasa Sandal Selop Slip On Slop Pria Wanita Distro Keren Casual Slide Kasual Laki Laki Cowok Cewek ARF OSCAR BLACK" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Sendal Slop Pria Wanita Dewasa Sandal Selop Slip On Slop Pria Wanita Distro Keren Casual Slide Kasual Laki Laki Cowok Cewek ARF OSCAR BLACK</h2>
       <p class="price">Rp120.000</p>
-      <p class="meta"><span>Stok: 1479</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hFDN?t=p-i20WIKJ-sDJjO2L&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7148484117">
-    <a class="thumb" href="https://youtu.be/gwNA7kEb4qE" target="_blank" rel="noopener" aria-label="Tonton video: Medicine semen leaking-medicine valve valve leakage semen up to go out alone-Herb moringa leaf Atasi valve Mani leak Proof-medicine retaining valve semen leaking keloreena original capsule medicine sperm safe"><img src="https://id-live-01.slatic.net/p/10ad3baf32041681a4f131e6f3178525.jpg" alt="Medicine semen leaking-medicine valve valve leakage semen up to go out alone-Herb moringa leaf Atasi valve Mani leak Proof-medicine retaining valve semen leaking keloreena original capsule medicine sperm safe" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7148484117" data-name="Medicine semen leaking-medicine valve valve leakage semen up to go out alone-Herb moringa leaf Atasi valve Mani leak Proof-medicine retaining valve semen leaking keloreena original capsule medicine sperm safe">
+    <a class="thumb" href="https://youtu.be/gwNA7kEb4qE" data-video-id="gwNA7kEb4qE" target="_blank" rel="noopener" aria-label="Tonton video: Medicine semen leaking-medicine valve valve leakage semen up to go out alone-Herb moringa leaf Atasi valve Mani leak Proof-medicine retaining valve semen leaking keloreena original capsule medicine sperm safe"><img src="https://id-live-01.slatic.net/p/10ad3baf32041681a4f131e6f3178525.jpg" alt="Medicine semen leaking-medicine valve valve leakage semen up to go out alone-Herb moringa leaf Atasi valve Mani leak Proof-medicine retaining valve semen leaking keloreena original capsule medicine sperm safe" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Medicine semen leaking-medicine valve valve leakage semen up to go out alone-Herb moringa leaf Atasi valve Mani leak Proof-medicine retaining valve semen leaking keloreena original capsule medicine sperm safe</h2>
       <p class="price">Rp103.000</p>
-      <p class="meta"><span>Stok: 749579</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04u2Zg?t=p-i7nmJGv-sEgpxFj&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8746326117">
-    <a class="thumb" href="https://youtu.be/t0dghXqxOHE" target="_blank" rel="noopener" aria-label="Tonton video: Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black"><img src="https://id-live-01.slatic.net/p/b4c953af98a7edd77203011eec264b79.jpg" alt="Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8746326117" data-name="Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black">
+    <a class="thumb" href="https://youtu.be/t0dghXqxOHE" data-video-id="t0dghXqxOHE" target="_blank" rel="noopener" aria-label="Tonton video: Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black"><img src="https://id-live-01.slatic.net/p/b4c953af98a7edd77203011eec264b79.jpg" alt="Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black</h2>
-      <p class="price">Rp341.900</p>
-      <p class="meta"><span>Stok: 5</span><span class="sold">Terjual: 3</span></p>
+      <p class="price">Rp360.900</p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046CIk?t=p-i9Xugy5-sHfRSYd&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/K10fqRaq" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -380,23 +488,21 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="18835895633">
-    <a class="thumb" href="https://youtu.be/Of2UzZx9h5U" target="_blank" rel="noopener" aria-label="Tonton video: Prayerkids Helau Series Black Suede Unisex Sneakers |   Comfortable Casual College School Shoes"><img src="https://id-live-01.slatic.net/p/e688c84bf23432340b230469b03d13a8.jpg" alt="Prayerkids Helau Series Black Suede Unisex Sneakers |   Comfortable Casual College School Shoes" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="18835895633" data-name="Prayerkids Helau Series Black Suede Unisex Sneakers |   Comfortable Casual College School Shoes">
+    <a class="thumb" href="https://youtu.be/Of2UzZx9h5U" data-video-id="Of2UzZx9h5U" target="_blank" rel="noopener" aria-label="Tonton video: Prayerkids Helau Series Black Suede Unisex Sneakers |   Comfortable Casual College School Shoes"><img src="https://id-live-01.slatic.net/p/e688c84bf23432340b230469b03d13a8.jpg" alt="Prayerkids Helau Series Black Suede Unisex Sneakers |   Comfortable Casual College School Shoes" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Prayerkids Helau Series Black Suede Unisex Sneakers |   Comfortable Casual College School Shoes</h2>
       <p class="price">Rp271.000</p>
-      <p class="meta"><span>Stok: 3996</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uiuc?t=p-iKYjUuH-s22u4tHD&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="18840000457">
-    <a class="thumb" href="https://youtu.be/ka8_w2n6tHM" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305"><img src="https://id-live-01.slatic.net/p/a3430a81a4f03168e5c50b90ef1bfa02.jpg" alt="Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="18840000457" data-name="Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305">
+    <a class="thumb" href="https://youtu.be/ka8_w2n6tHM" data-video-id="ka8_w2n6tHM" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305"><img src="https://id-live-01.slatic.net/p/a3430a81a4f03168e5c50b90ef1bfa02.jpg" alt="Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Dgm Short Shirts Men&#x27;s Yarndyed Short Square Shirts Yarn Dyed Small Square Shirts Cream Orange Stripes Raymond Series 3305</h2>
       <p class="price">Rp169.000</p>
-      <p class="meta"><span>Stok: 35</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hYJW?t=p-iKZ0il7-s22uCwlz&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/u451pMny" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -404,45 +510,41 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8238142985">
-    <a class="thumb" href="https://youtu.be/_6PWyQ94w8Y" target="_blank" rel="noopener" aria-label="Tonton video: One Love Maudy Boots Latte 5 cm - Women&#x27;s Winter Boots 5cm High Korean Style"><img src="https://id-live-01.slatic.net/p/9e7051ae781c10d5c0f09dfbaceb6b13.jpg" alt="One Love Maudy Boots Latte 5 cm - Women&#x27;s Winter Boots 5cm High Korean Style" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8238142985" data-name="One Love Maudy Boots Latte 5 cm - Women&#x27;s Winter Boots 5cm High Korean Style">
+    <a class="thumb" href="https://youtu.be/_6PWyQ94w8Y" data-video-id="_6PWyQ94w8Y" target="_blank" rel="noopener" aria-label="Tonton video: One Love Maudy Boots Latte 5 cm - Women&#x27;s Winter Boots 5cm High Korean Style"><img src="https://id-live-01.slatic.net/p/9e7051ae781c10d5c0f09dfbaceb6b13.jpg" alt="One Love Maudy Boots Latte 5 cm - Women&#x27;s Winter Boots 5cm High Korean Style" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>One Love Maudy Boots Latte 5 cm - Women&#x27;s Winter Boots 5cm High Korean Style</h2>
       <p class="price">Rp265.000</p>
-      <p class="meta"><span>Stok: 4987</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04u7c4?t=p-i8zWPJx-sFz6fSX&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8675858964">
-    <a class="thumb" href="https://youtu.be/U02ETItBqhU" target="_blank" rel="noopener" aria-label="Tonton video: Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage"><img src="https://id-live-01.slatic.net/p/431953d18b8d37d12c9f50a6b47a4b69.jpg" alt="Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8675858964" data-name="Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage">
+    <a class="thumb" href="https://youtu.be/U02ETItBqhU" data-video-id="U02ETItBqhU" target="_blank" rel="noopener" aria-label="Tonton video: Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage"><img src="https://id-live-01.slatic.net/p/431953d18b8d37d12c9f50a6b47a4b69.jpg" alt="Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Cladico Arus- Sepatu Pria Loafers Serbaguna Tampil Gaya Iconic Vintage</h2>
       <p class="price">Rp270.000</p>
-      <p class="meta"><span>Stok: 1500</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046zIt?t=p-i9T91F6-sHaWi7h&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8681088332">
-    <a class="thumb" href="https://youtu.be/vC_rDij9je8" target="_blank" rel="noopener" aria-label="Tonton video: NMR Setelan Kulot Tunik Biba Print Vol 3357"><img src="https://sg-test-11.slatic.net/p/1528af3f651fdd59612e3c7d980db659.jpg" alt="NMR Setelan Kulot Tunik Biba Print Vol 3357" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8681088332" data-name="NMR Setelan Kulot Tunik Biba Print Vol 3357">
+    <a class="thumb" href="https://youtu.be/vC_rDij9je8" data-video-id="vC_rDij9je8" target="_blank" rel="noopener" aria-label="Tonton video: NMR Setelan Kulot Tunik Biba Print Vol 3357"><img src="https://sg-test-11.slatic.net/p/1528af3f651fdd59612e3c7d980db659.jpg" alt="NMR Setelan Kulot Tunik Biba Print Vol 3357" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>NMR Setelan Kulot Tunik Biba Print Vol 3357</h2>
       <p class="price">Rp228.000</p>
-      <p class="meta"><span>Stok: 1</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046rrY?t=p-i9TUxdk-sHb06GP&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8684372258">
-    <a class="thumb" href="https://youtu.be/eDEjpKoaswo" target="_blank" rel="noopener" aria-label="Tonton video: Loei Amelie Heels Women&#x27;s Slingback Pointed Ribbon Elegant Glossy Formal Casual 1222"><img src="https://id-live-01.slatic.net/p/bd04faa14886fb092e97f308a37d6f94.jpg" alt="Loei Amelie Heels Women&#x27;s Slingback Pointed Ribbon Elegant Glossy Formal Casual 1222" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8684372258" data-name="Loei Amelie Heels Women&#x27;s Slingback Pointed Ribbon Elegant Glossy Formal Casual 1222">
+    <a class="thumb" href="https://youtu.be/eDEjpKoaswo" data-video-id="eDEjpKoaswo" target="_blank" rel="noopener" aria-label="Tonton video: Loei Amelie Heels Women&#x27;s Slingback Pointed Ribbon Elegant Glossy Formal Casual 1222"><img src="https://id-live-01.slatic.net/p/bd04faa14886fb092e97f308a37d6f94.jpg" alt="Loei Amelie Heels Women&#x27;s Slingback Pointed Ribbon Elegant Glossy Formal Casual 1222" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Loei Amelie Heels Women&#x27;s Slingback Pointed Ribbon Elegant Glossy Formal Casual 1222</h2>
       <p class="price">Rp210.000</p>
-      <p class="meta"><span>Stok: 239</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uPWn?t=p-i9TijwI-sHbAaUY&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/UYoB99LX" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -450,45 +552,41 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7505454166">
-    <a class="thumb" href="https://youtu.be/wqWQLbGth3s" target="_blank" rel="noopener" aria-label="Tonton video: DGM Premium Embroidered long sleeve men&#x27;s Koko shirt premium long sleeve men&#x27;s Koko shirt 011 G"><img src="https://id-live-01.slatic.net/p/5d71bcf1e5eb635a82007e7fd69bc46b.png" alt="DGM Premium Embroidered long sleeve men&#x27;s Koko shirt premium long sleeve men&#x27;s Koko shirt 011 G" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7505454166" data-name="DGM Premium Embroidered long sleeve men&#x27;s Koko shirt premium long sleeve men&#x27;s Koko shirt 011 G">
+    <a class="thumb" href="https://youtu.be/wqWQLbGth3s" data-video-id="wqWQLbGth3s" target="_blank" rel="noopener" aria-label="Tonton video: DGM Premium Embroidered long sleeve men&#x27;s Koko shirt premium long sleeve men&#x27;s Koko shirt 011 G"><img src="https://id-live-01.slatic.net/p/5d71bcf1e5eb635a82007e7fd69bc46b.png" alt="DGM Premium Embroidered long sleeve men&#x27;s Koko shirt premium long sleeve men&#x27;s Koko shirt 011 G" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>DGM Premium Embroidered long sleeve men&#x27;s Koko shirt premium long sleeve men&#x27;s Koko shirt 011 G</h2>
       <p class="price">Rp199.000</p>
-      <p class="meta"><span>Stok: 5851</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GkCj?t=p-i8Bw7UM-sHiJ3vZ&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7681388891">
-    <a class="thumb" href="https://youtu.be/L37eg_7Jolg" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Men&#x27;s Long Sleeve Premium Batik Shirt, Cakrawala Series 2195 Black Floral Furing Men&#x27;s Batik Shirt"><img src="https://id-live-01.slatic.net/p/2dfc551d92d24a60195ec679da27bcf8.jpg" alt="Dgm Men&#x27;s Long Sleeve Premium Batik Shirt, Cakrawala Series 2195 Black Floral Furing Men&#x27;s Batik Shirt" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7681388891" data-name="Dgm Men&#x27;s Long Sleeve Premium Batik Shirt, Cakrawala Series 2195 Black Floral Furing Men&#x27;s Batik Shirt">
+    <a class="thumb" href="https://youtu.be/L37eg_7Jolg" data-video-id="L37eg_7Jolg" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Men&#x27;s Long Sleeve Premium Batik Shirt, Cakrawala Series 2195 Black Floral Furing Men&#x27;s Batik Shirt"><img src="https://id-live-01.slatic.net/p/2dfc551d92d24a60195ec679da27bcf8.jpg" alt="Dgm Men&#x27;s Long Sleeve Premium Batik Shirt, Cakrawala Series 2195 Black Floral Furing Men&#x27;s Batik Shirt" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Dgm Men&#x27;s Long Sleeve Premium Batik Shirt, Cakrawala Series 2195 Black Floral Furing Men&#x27;s Batik Shirt</h2>
       <p class="price">Rp225.000</p>
-      <p class="meta"><span>Stok: 97</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GBe1?t=p-i8NqK9D-sFfiZvF&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7865186826">
-    <a class="thumb" href="https://youtu.be/6c-n1qS1w3Q" target="_blank" rel="noopener" aria-label="Tonton video: LOVETIA Cincin Moissanit 1.0 Ct Perak 925 Sertifikat GRA BTJZ001"><img src="https://id-live-01.slatic.net/p/7986810ddc5ab083a8409e3afccb237a.jpg" alt="LOVETIA Cincin Moissanit 1.0 Ct Perak 925 Sertifikat GRA BTJZ001" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7865186826" data-name="LOVETIA Cincin Moissanit 1.0 Ct Perak 925 Sertifikat GRA BTJZ001">
+    <a class="thumb" href="https://youtu.be/6c-n1qS1w3Q" data-video-id="6c-n1qS1w3Q" target="_blank" rel="noopener" aria-label="Tonton video: LOVETIA Cincin Moissanit 1.0 Ct Perak 925 Sertifikat GRA BTJZ001"><img src="https://id-live-01.slatic.net/p/7986810ddc5ab083a8409e3afccb237a.jpg" alt="LOVETIA Cincin Moissanit 1.0 Ct Perak 925 Sertifikat GRA BTJZ001" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>LOVETIA Cincin Moissanit 1.0 Ct Perak 925 Sertifikat GRA BTJZ001</h2>
       <p class="price">Rp770.000</p>
-      <p class="meta"><span>Stok: 259</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fUbwK?t=p-i8aHWO2-sGDXOTe&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7982840127">
-    <a class="thumb" href="https://youtu.be/lG9LsgkJdRs" target="_blank" rel="noopener" aria-label="Tonton video: Lee Cooper Slim Fit Long Chino Logan Blue"><img src="https://id-live-01.slatic.net/p/065e4113d69e95fc56ce8b58c84340a0.jpg" alt="Lee Cooper Slim Fit Long Chino Logan Blue" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7982840127" data-name="Lee Cooper Slim Fit Long Chino Logan Blue">
+    <a class="thumb" href="https://youtu.be/lG9LsgkJdRs" data-video-id="lG9LsgkJdRs" target="_blank" rel="noopener" aria-label="Tonton video: Lee Cooper Slim Fit Long Chino Logan Blue"><img src="https://id-live-01.slatic.net/p/065e4113d69e95fc56ce8b58c84340a0.jpg" alt="Lee Cooper Slim Fit Long Chino Logan Blue" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Lee Cooper Slim Fit Long Chino Logan Blue</h2>
       <p class="price">Rp299.500</p>
-      <p class="meta"><span>Stok: 36</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04h0Ru?t=p-i8iFBNv-sFia96D&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/ERoNqQm5" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -496,94 +594,126 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8168064754">
-    <a class="thumb" href="https://youtu.be/hT_kVJRdkMU" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Men&#x27;s Koko Shirt Plain Cotton Linen Long Sleeve Combination Premium Maroon Navy Koko Kurta Malik Series 6353"><img src="https://id-live-01.slatic.net/p/899602b619dd5972e2231c3a0459b430.png" alt="Dgm Men&#x27;s Koko Shirt Plain Cotton Linen Long Sleeve Combination Premium Maroon Navy Koko Kurta Malik Series 6353" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8168064754" data-name="Dgm Men&#x27;s Koko Shirt Plain Cotton Linen Long Sleeve Combination Premium Maroon Navy Koko Kurta Malik Series 6353">
+    <a class="thumb" href="https://youtu.be/hT_kVJRdkMU" data-video-id="hT_kVJRdkMU" target="_blank" rel="noopener" aria-label="Tonton video: Dgm Men&#x27;s Koko Shirt Plain Cotton Linen Long Sleeve Combination Premium Maroon Navy Koko Kurta Malik Series 6353"><img src="https://id-live-01.slatic.net/p/899602b619dd5972e2231c3a0459b430.png" alt="Dgm Men&#x27;s Koko Shirt Plain Cotton Linen Long Sleeve Combination Premium Maroon Navy Koko Kurta Malik Series 6353" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Dgm Men&#x27;s Koko Shirt Plain Cotton Linen Long Sleeve Combination Premium Maroon Navy Koko Kurta Malik Series 6353</h2>
       <p class="price">Rp99.000</p>
-      <p class="meta"><span>Stok: 121</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0ffoRV?t=p-i8umMlu-sFu6xjv&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8646888970">
-    <a class="thumb" href="https://youtu.be/zCJjZLtbvjY" target="_blank" rel="noopener" aria-label="Tonton video: New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women"><img src="https://id-live-01.slatic.net/p/d707c831d37db8682cee0cc43d8610fd.jpg" alt="New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8646888970" data-name="New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women">
+    <a class="thumb" href="https://youtu.be/zCJjZLtbvjY" data-video-id="zCJjZLtbvjY" target="_blank" rel="noopener" aria-label="Tonton video: New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women"><img src="https://id-live-01.slatic.net/p/d707c831d37db8682cee0cc43d8610fd.jpg" alt="New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>New arrival men&#x27;s shirt 2026 new arrival men&#x27;s shirts for women</h2>
       <p class="price">Rp142.500</p>
-      <p class="meta"><span>Stok: 177</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046ngX?t=p-i9RBSp8-sHXaCwy&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="9291764">
-    <a class="thumb" href="https://youtu.be/zTfbhREBocg" target="_blank" rel="noopener" aria-label="Tonton video: Casual Mens Sweaters"><img src="https://id-live-01.slatic.net/p/7/gudang-fashion-sweater-pria-fleece-biru-4223-4142119-13f4a457924625782429a4ba24cecb37.jpg" alt="Casual Mens Sweaters" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="9291764" data-name="Casual Mens Sweaters">
+    <a class="thumb" href="https://youtu.be/zTfbhREBocg" data-video-id="zTfbhREBocg" target="_blank" rel="noopener" aria-label="Tonton video: Casual Mens Sweaters"><img src="https://id-live-01.slatic.net/p/7/gudang-fashion-sweater-pria-fleece-biru-4223-4142119-13f4a457924625782429a4ba24cecb37.jpg" alt="Casual Mens Sweaters" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Casual Mens Sweaters</h2>
       <p class="price">Rp78.750</p>
-      <p class="meta"><span>Stok: 9</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046Ltx?t=p-iczDA-snXeE&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
     </div>
-  </section>  <section class="cat" id="rumah-dapur-elektronik">
-    <div class="cat-head"><h2>Rumah, Dapur &amp; Elektronik</h2><span class="cat-count">9 produk</span></div>
+  </section>  <section class="cat" id="rumah-dapur-elektronik" data-cat="Rumah, Dapur &amp; Elektronik">
+    <div class="cat-head"><h2>Rumah, Dapur &amp; Elektronik</h2><span class="cat-count">13 produk</span></div>
     <div class="grid">
-  <article class="card" data-pid="6009746533">
-    <a class="thumb" href="https://youtu.be/SpXD8bTLmms" target="_blank" rel="noopener" aria-label="Tonton video: Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive"><img src="https://id-live-01.slatic.net/p/a8a24c32bf66366139bdca4a6dbd6b14.jpg" alt="Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="5746436774" data-name="Samsung M30 - COPPER Tempered Glass ANTI-BLUERAY (Full Glue)">
+    <a class="thumb" href="https://youtu.be/0jn_Wt9_Qc8" data-video-id="0jn_Wt9_Qc8" target="_blank" rel="noopener" aria-label="Tonton video: Samsung M30 - COPPER Tempered Glass ANTI-BLUERAY (Full Glue)"><img src="https://id-live-01.slatic.net/p/1f28b34127bf25c80c8a6ed0b0ab7188.jpg" alt="Samsung M30 - COPPER Tempered Glass ANTI-BLUERAY (Full Glue)" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Samsung M30 - COPPER Tempered Glass ANTI-BLUERAY (Full Glue)</h2>
+      <p class="price">Rp84.900</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05mzX5?t=p-i6GtSi6-sCDxVSJ&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8821036962" data-name="One Family Stainless Steel Lunch Box C1552 Lunch Box Food Grade Heat Resistant Anti-Heat Lunch Box">
+    <a class="thumb" href="https://youtu.be/VWNgTbFalPQ" data-video-id="VWNgTbFalPQ" target="_blank" rel="noopener" aria-label="Tonton video: One Family Stainless Steel Lunch Box C1552 Lunch Box Food Grade Heat Resistant Anti-Heat Lunch Box"><img src="https://id-live-01.slatic.net/p/41f5e2eaf745ce10167dfa3f8cac4851.jpg" alt="One Family Stainless Steel Lunch Box C1552 Lunch Box Food Grade Heat Resistant Anti-Heat Lunch Box" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>One Family Stainless Steel Lunch Box C1552 Lunch Box Food Grade Heat Resistant Anti-Heat Lunch Box</h2>
+      <p class="price">Rp50.683</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05NL9d?t=p-i9cyAfi-sHkDbjL&amp;sub_id1=lazadabot&amp;sub_id2=20261220" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="5622694586" data-name="Realme C21Y - COPPER Tempered Glass ANTI-BLUERAY (Full Glue)">
+    <a class="thumb" href="https://youtu.be/Q_7GalZlpLw" data-video-id="Q_7GalZlpLw" target="_blank" rel="noopener" aria-label="Tonton video: Realme C21Y - COPPER Tempered Glass ANTI-BLUERAY (Full Glue)"><img src="https://id-live-01.slatic.net/p/3946f2fee2949a384f780ea62c8f121f.jpg" alt="Realme C21Y - COPPER Tempered Glass ANTI-BLUERAY (Full Glue)" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Realme C21Y - COPPER Tempered Glass ANTI-BLUERAY (Full Glue)</h2>
+      <p class="price">Rp99.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05zZbe?t=p-i68WFiM-sHYEoaw&amp;sub_id1=lazadabot&amp;sub_id2=20261220" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="6009746533" data-name="Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive">
+    <a class="thumb" href="https://youtu.be/SpXD8bTLmms" data-video-id="SpXD8bTLmms" target="_blank" rel="noopener" aria-label="Tonton video: Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive"><img src="https://id-live-01.slatic.net/p/a8a24c32bf66366139bdca4a6dbd6b14.jpg" alt="Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive</h2>
       <p class="price">Rp209.000</p>
-      <p class="meta"><span>Stok: 9</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.052Y9G?t=p-i6YiHbh-sCciNJW&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7714590767">
-    <a class="thumb" href="https://youtu.be/XQfHDVSQbxE" target="_blank" rel="noopener" aria-label="Tonton video: Antbox Transparent Versatile 6-Box Stackable Wardrobe 1 Gan Tun Gan Minimalist Wardrobe"><img src="https://id-live-01.slatic.net/p/bbb29424ee5a396d0346cae5870bd0aa.jpg" alt="Antbox Transparent Versatile 6-Box Stackable Wardrobe 1 Gan Tun Gan Minimalist Wardrobe" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8199060992" data-name="Busa Royal Foam empuk ukuran 150 cm x 100 cm x 1 CM LP">
+    <a class="thumb" href="https://youtu.be/hc3icWm3cGE" data-video-id="hc3icWm3cGE" target="_blank" rel="noopener" aria-label="Tonton video: Busa Royal Foam empuk ukuran 150 cm x 100 cm x 1 CM LP"><img src="https://sg-test-11.slatic.net/p/edd1b85395254835eceaa3348908b1f4.jpg" alt="Busa Royal Foam empuk ukuran 150 cm x 100 cm x 1 CM LP" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Busa Royal Foam empuk ukuran 150 cm x 100 cm x 1 CM LP</h2>
+      <p class="price">Rp49.500</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05Nhfk?t=p-i8wsQJE-sFwTUwC&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="7714590767" data-name="Antbox Transparent Versatile 6-Box Stackable Wardrobe 1 Gan Tun Gan Minimalist Wardrobe">
+    <a class="thumb" href="https://youtu.be/XQfHDVSQbxE" data-video-id="XQfHDVSQbxE" target="_blank" rel="noopener" aria-label="Tonton video: Antbox Transparent Versatile 6-Box Stackable Wardrobe 1 Gan Tun Gan Minimalist Wardrobe"><img src="https://id-live-01.slatic.net/p/bbb29424ee5a396d0346cae5870bd0aa.jpg" alt="Antbox Transparent Versatile 6-Box Stackable Wardrobe 1 Gan Tun Gan Minimalist Wardrobe" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Antbox Transparent Versatile 6-Box Stackable Wardrobe 1 Gan Tun Gan Minimalist Wardrobe</h2>
       <p class="price">Rp1.149.000</p>
-      <p class="meta"><span>Stok: 514</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5VpL?t=p-i8Q5dTL-sFUxHOY&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7218914855">
-    <a class="thumb" href="https://youtu.be/ZMbjkFnrwUc" target="_blank" rel="noopener" aria-label="Tonton video: COPPER PRIVACY MATTE Samsung S21 Ultra - Anti Gores Hydrogel | Not Tempered Glass"><img src="https://id-live-01.slatic.net/p/3cd8186258995a9bb7b5bf560a0fb82d.jpg" alt="COPPER PRIVACY MATTE Samsung S21 Ultra - Anti Gores Hydrogel | Not Tempered Glass" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7218914855" data-name="COPPER PRIVACY MATTE Samsung S21 Ultra - Anti Gores Hydrogel | Not Tempered Glass">
+    <a class="thumb" href="https://youtu.be/ZMbjkFnrwUc" data-video-id="ZMbjkFnrwUc" target="_blank" rel="noopener" aria-label="Tonton video: COPPER PRIVACY MATTE Samsung S21 Ultra - Anti Gores Hydrogel | Not Tempered Glass"><img src="https://id-live-01.slatic.net/p/3cd8186258995a9bb7b5bf560a0fb82d.jpg" alt="COPPER PRIVACY MATTE Samsung S21 Ultra - Anti Gores Hydrogel | Not Tempered Glass" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>COPPER PRIVACY MATTE Samsung S21 Ultra - Anti Gores Hydrogel | Not Tempered Glass</h2>
       <p class="price">Rp79.900</p>
-      <p class="meta"><span>Stok: 1192</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fUCBn?t=p-i7sXpWZ-sEmoYVT&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/IjvHOtZ8" target="_blank" rel="noopener">Lihat di TikTok</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8163528726">
-    <a class="thumb" href="https://youtu.be/uf3a92kvGNE" target="_blank" rel="noopener" aria-label="Tonton video: Sprei katun  motif blooming tulips. aesthetic anti geser king size sprei double|sprei queen LP"><img src="https://sg-test-11.slatic.net/p/9d01e8ccb47ecbc32b8ba97c617fb21a.jpg" alt="Sprei katun  motif blooming tulips. aesthetic anti geser king size sprei double|sprei queen LP" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8163528726" data-name="Sprei katun  motif blooming tulips. aesthetic anti geser king size sprei double|sprei queen LP">
+    <a class="thumb" href="https://youtu.be/uf3a92kvGNE" data-video-id="uf3a92kvGNE" target="_blank" rel="noopener" aria-label="Tonton video: Sprei katun  motif blooming tulips. aesthetic anti geser king size sprei double|sprei queen LP"><img src="https://sg-test-11.slatic.net/p/9d01e8ccb47ecbc32b8ba97c617fb21a.jpg" alt="Sprei katun  motif blooming tulips. aesthetic anti geser king size sprei double|sprei queen LP" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Sprei katun  motif blooming tulips. aesthetic anti geser king size sprei double|sprei queen LP</h2>
-      <p class="price">Rp87.000</p>
-      <p class="meta"><span>Stok: 60066</span><span class="sold">Terjual: 0</span></p>
+      <p class="price">Rp86.130</p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uVh6?t=p-i8uTKkA-sFtiNBb&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8291714107">
-    <a class="thumb" href="https://youtu.be/h7fd5yNtlUU" target="_blank" rel="noopener" aria-label="Tonton video: Corkcicle Go Cup XL 32oz - Lover"><img src="https://id-live-01.slatic.net/p/15b6f9dd39480606d777f974cf5627ee.jpg" alt="Corkcicle Go Cup XL 32oz - Lover" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8291714107" data-name="Corkcicle Go Cup XL 32oz - Lover">
+    <a class="thumb" href="https://youtu.be/h7fd5yNtlUU" data-video-id="h7fd5yNtlUU" target="_blank" rel="noopener" aria-label="Tonton video: Corkcicle Go Cup XL 32oz - Lover"><img src="https://id-live-01.slatic.net/p/15b6f9dd39480606d777f974cf5627ee.jpg" alt="Corkcicle Go Cup XL 32oz - Lover" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Corkcicle Go Cup XL 32oz - Lover</h2>
       <p class="price">Rp729.000</p>
-      <p class="meta"><span>Stok: 68</span><span class="sold">Terjual: 3</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uuWb?t=p-i939BcJ-sG2wVcZ&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/WWvpMlFm" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -591,45 +721,41 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7199436969">
-    <a class="thumb" href="https://youtu.be/MPlHuw4UXlI" target="_blank" rel="noopener" aria-label="Tonton video: Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005"><img src="https://id-live-01.slatic.net/p/f8f39ee71d2c0d179a2bcb2bc7431cfa.png" alt="Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7199436969" data-name="Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005">
+    <a class="thumb" href="https://youtu.be/MPlHuw4UXlI" data-video-id="MPlHuw4UXlI" target="_blank" rel="noopener" aria-label="Tonton video: Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005"><img src="https://id-live-01.slatic.net/p/f8f39ee71d2c0d179a2bcb2bc7431cfa.png" alt="Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Roschel Diora Professional Series Set (FP 22 cm + Wok Pan 28 cm + Dutch Oven 20 cm) Ceramic Non-Stick Greblon CK2 German Coating Panci Set Wajan Penggorengan Fry Pan Anti Lengket Induksi RPP-005</h2>
       <p class="price">Rp1.225.000</p>
-      <p class="meta"><span>Stok: 206</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046EFC?t=p-i7rE6R7-sElJ0BG&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8739538873">
-    <a class="thumb" href="https://youtu.be/jOHGmHnmJWk" target="_blank" rel="noopener" aria-label="Tonton video: Pulsar Gaming Mouse Accessories Superglide 2 for Logitech Gpro Superlight Black Ultra Smooth Low Friction Glass Fast Aim Stable Precision Control Easy Install Tempered Glass Controllable Speed Strong Stops"><img src="https://sg-test-11.slatic.net/p/35e3b784f37c428e2ebff4cf06c688b2.jpg" alt="Pulsar Gaming Mouse Accessories Superglide 2 for Logitech Gpro Superlight Black Ultra Smooth Low Friction Glass Fast Aim Stable Precision Control Easy Install Tempered Glass Controllable Speed Strong Stops" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8739538873" data-name="Pulsar Gaming Mouse Accessories Superglide 2 for Logitech Gpro Superlight Black Ultra Smooth Low Friction Glass Fast Aim Stable Precision Control Easy Install Tempered Glass Controllable Speed Strong Stops">
+    <a class="thumb" href="https://youtu.be/jOHGmHnmJWk" data-video-id="jOHGmHnmJWk" target="_blank" rel="noopener" aria-label="Tonton video: Pulsar Gaming Mouse Accessories Superglide 2 for Logitech Gpro Superlight Black Ultra Smooth Low Friction Glass Fast Aim Stable Precision Control Easy Install Tempered Glass Controllable Speed Strong Stops"><img src="https://sg-test-11.slatic.net/p/35e3b784f37c428e2ebff4cf06c688b2.jpg" alt="Pulsar Gaming Mouse Accessories Superglide 2 for Logitech Gpro Superlight Black Ultra Smooth Low Friction Glass Fast Aim Stable Precision Control Easy Install Tempered Glass Controllable Speed Strong Stops" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Pulsar Gaming Mouse Accessories Superglide 2 for Logitech Gpro Superlight Black Ultra Smooth Low Friction Glass Fast Aim Stable Precision Control Easy Install Tempered Glass Controllable Speed Strong Stops</h2>
       <p class="price">Rp462.000</p>
-      <p class="meta"><span>Stok: 5</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hRW0?t=p-i9XSDIP-sHf04Dt&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="6010446491">
-    <a class="thumb" href="https://youtu.be/eyze9wxvvIk" target="_blank" rel="noopener" aria-label="Tonton video: Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY"><img src="https://id-live-01.slatic.net/p/1de3043f2119c57da6c200ce054ecf95.jpg" alt="Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="6010446491" data-name="Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY">
+    <a class="thumb" href="https://youtu.be/eyze9wxvvIk" data-video-id="eyze9wxvvIk" target="_blank" rel="noopener" aria-label="Tonton video: Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY"><img src="https://id-live-01.slatic.net/p/1de3043f2119c57da6c200ce054ecf95.jpg" alt="Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Xiaomi 11T Pro (Mi11T Pro) - COPPER Tempered Glass PRIVACY ANTI SPY</h2>
       <p class="price">Rp99.000</p>
-      <p class="meta"><span>Stok: 256</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046jsD?t=p-i6YlDhL-sCcogwb&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8244692883">
-    <a class="thumb" href="https://youtu.be/bx6lKU0xzuw" target="_blank" rel="noopener" aria-label="Tonton video: Enchen Blackstone 8 Shaver IPX7 waterproof electric shaver beard Shaver"><img src="https://id-live-01.slatic.net/p/4af19e61cc9dbc556b560f74403f28eb.jpg" alt="Enchen Blackstone 8 Shaver IPX7 waterproof electric shaver beard Shaver" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8244692883" data-name="Enchen Blackstone 8 Shaver IPX7 waterproof electric shaver beard Shaver">
+    <a class="thumb" href="https://youtu.be/bx6lKU0xzuw" data-video-id="bx6lKU0xzuw" target="_blank" rel="noopener" aria-label="Tonton video: Enchen Blackstone 8 Shaver IPX7 waterproof electric shaver beard Shaver"><img src="https://id-live-01.slatic.net/p/4af19e61cc9dbc556b560f74403f28eb.jpg" alt="Enchen Blackstone 8 Shaver IPX7 waterproof electric shaver beard Shaver" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Enchen Blackstone 8 Shaver IPX7 waterproof electric shaver beard Shaver</h2>
       <p class="price">Rp219.000</p>
-      <p class="meta"><span>Stok: 311</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04uKX9?t=p-i8zxtFT-sFzVueH&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/wBiNfUAi" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -638,37 +764,64 @@ section[id]{scroll-margin-top:64px}
     </div>
   </article>
     </div>
-  </section>  <section class="cat" id="kesehatan-makanan">
-    <div class="cat-head"><h2>Kesehatan &amp; Makanan</h2><span class="cat-count">5 produk</span></div>
+  </section>  <section class="cat" id="kesehatan-makanan" data-cat="Kesehatan &amp; Makanan">
+    <div class="cat-head"><h2>Kesehatan &amp; Makanan</h2><span class="cat-count">8 produk</span></div>
     <div class="grid">
-  <article class="card" data-pid="8684918310">
-    <a class="thumb" href="https://youtu.be/IfQlx66WfHE" target="_blank" rel="noopener" aria-label="Tonton video: KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic"><img src="https://sg-test-11.slatic.net/p/627e8e5cbcbec617327820cb1c83280a.jpg" alt="KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8348312952" data-name="Purehorse Pure Wild Horse Milk Effective in Treating Gout and Joint Pain Package 2 Boxes 500 Grams">
+    <a class="thumb" href="https://youtu.be/iwLr7q1PEnQ" data-video-id="iwLr7q1PEnQ" target="_blank" rel="noopener" aria-label="Tonton video: Purehorse Pure Wild Horse Milk Effective in Treating Gout and Joint Pain Package 2 Boxes 500 Grams"><img src="https://id-live-01.slatic.net/p/75d2c071764f4b9d8c52a5e48e2ef117.jpg" alt="Purehorse Pure Wild Horse Milk Effective in Treating Gout and Joint Pain Package 2 Boxes 500 Grams" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Purehorse Pure Wild Horse Milk Effective in Treating Gout and Joint Pain Package 2 Boxes 500 Grams</h2>
+      <p class="price">Rp186.200</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05NRAZ?t=p-i96yfYu-sHc8jXb&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8684918310" data-name="KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic">
+    <a class="thumb" href="https://youtu.be/IfQlx66WfHE" data-video-id="IfQlx66WfHE" target="_blank" rel="noopener" aria-label="Tonton video: KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic"><img src="https://sg-test-11.slatic.net/p/627e8e5cbcbec617327820cb1c83280a.jpg" alt="KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic</h2>
       <p class="price">Rp550.000</p>
-      <p class="meta"><span>Stok: 81</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.05XEDQ?t=p-i9Tl1za-sHbBpfM&amp;sub_id1=lazadabot&amp;sub_id2=20261218" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7516820865">
-    <a class="thumb" href="https://youtu.be/0Rq3e56xxa8" target="_blank" rel="noopener" aria-label="Tonton video: GENNEXT ANTI GORES JELLY HYDROGEL BLUE LIGHT NOKIA TAB T20 T21 10.4 INCH SCREEN PROTECTOR FULL SCREEN BLUERAY"><img src="https://id-live-01.slatic.net/p/941a087e4942f4429f222fb392baed08.jpg" alt="GENNEXT ANTI GORES JELLY HYDROGEL BLUE LIGHT NOKIA TAB T20 T21 10.4 INCH SCREEN PROTECTOR FULL SCREEN BLUERAY" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7516820865" data-name="GENNEXT ANTI GORES JELLY HYDROGEL BLUE LIGHT NOKIA TAB T20 T21 10.4 INCH SCREEN PROTECTOR FULL SCREEN BLUERAY">
+    <a class="thumb" href="https://youtu.be/0Rq3e56xxa8" data-video-id="0Rq3e56xxa8" target="_blank" rel="noopener" aria-label="Tonton video: GENNEXT ANTI GORES JELLY HYDROGEL BLUE LIGHT NOKIA TAB T20 T21 10.4 INCH SCREEN PROTECTOR FULL SCREEN BLUERAY"><img src="https://id-live-01.slatic.net/p/941a087e4942f4429f222fb392baed08.jpg" alt="GENNEXT ANTI GORES JELLY HYDROGEL BLUE LIGHT NOKIA TAB T20 T21 10.4 INCH SCREEN PROTECTOR FULL SCREEN BLUERAY" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>GENNEXT ANTI GORES JELLY HYDROGEL BLUE LIGHT NOKIA TAB T20 T21 10.4 INCH SCREEN PROTECTOR FULL SCREEN BLUERAY</h2>
       <p class="price">Rp70.000</p>
-      <p class="meta"><span>Stok: 1998</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0ffts9?t=p-i8ChoUD-sFCpPJa&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8271882065">
-    <a class="thumb" href="https://youtu.be/zV1Dl-PnQ1E" target="_blank" rel="noopener" aria-label="Tonton video: ITO EN Oi Ocha Family 3 pcs Ukuran 300 ml 1 pc, 500 ml 1 pc dan 1000 ml 1 pc - Teh Antioksidan Sehat"><img src="https://sg-test-11.slatic.net/p/94cc42cb017df25236ee2103d4c7a326.jpg" alt="ITO EN Oi Ocha Family 3 pcs Ukuran 300 ml 1 pc, 500 ml 1 pc dan 1000 ml 1 pc - Teh Antioksidan Sehat" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7682392388" data-name="G-Case Anti Gores Jelly Hydrogel Huawei Matepad 12 12X X Se Air 11.5 11.5S Mediapad T3 10.0 12.2 2024 2025 2026 Mini Standard Edition Pro Full Screen">
+    <a class="thumb" href="https://youtu.be/6fvlfwwmmns" data-video-id="6fvlfwwmmns" target="_blank" rel="noopener" aria-label="Tonton video: G-Case Anti Gores Jelly Hydrogel Huawei Matepad 12 12X X Se Air 11.5 11.5S Mediapad T3 10.0 12.2 2024 2025 2026 Mini Standard Edition Pro Full Screen"><img src="https://id-live-01.slatic.net/p/a7822d84c01a14cfd95a3dd6df2940a1.jpg" alt="G-Case Anti Gores Jelly Hydrogel Huawei Matepad 12 12X X Se Air 11.5 11.5S Mediapad T3 10.0 12.2 2024 2025 2026 Mini Standard Edition Pro Full Screen" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>G-Case Anti Gores Jelly Hydrogel Huawei Matepad 12 12X X Se Air 11.5 11.5S Mediapad T3 10.0 12.2 2024 2025 2026 Mini Standard Edition Pro Full Screen</h2>
+      <p class="price">Rp60.000</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.0gayiF?t=p-i8NuXCe-sHiVtaV&amp;sub_id1=lazadabot&amp;sub_id2=20261220" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8355714689" data-name="Glutathione and blueberry, help whiten skin, support brain health, a powerful antioxidant that improves skin elasticity.">
+    <a class="thumb" href="https://youtu.be/2j5kJP2r3HU" data-video-id="2j5kJP2r3HU" target="_blank" rel="noopener" aria-label="Tonton video: Glutathione and blueberry, help whiten skin, support brain health, a powerful antioxidant that improves skin elasticity."><img src="https://id-live-01.slatic.net/p/573e36906d61baee60c38a2d1b184c63.jpg" alt="Glutathione and blueberry, help whiten skin, support brain health, a powerful antioxidant that improves skin elasticity." loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Glutathione and blueberry, help whiten skin, support brain health, a powerful antioxidant that improves skin elasticity.</h2>
+      <p class="price">Rp87.986</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05NdD9?t=p-i97Tj5l-sG8M8e0&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8271882065" data-name="ITO EN Oi Ocha Family 3 pcs Ukuran 300 ml 1 pc, 500 ml 1 pc dan 1000 ml 1 pc - Teh Antioksidan Sehat">
+    <a class="thumb" href="https://youtu.be/zV1Dl-PnQ1E" data-video-id="zV1Dl-PnQ1E" target="_blank" rel="noopener" aria-label="Tonton video: ITO EN Oi Ocha Family 3 pcs Ukuran 300 ml 1 pc, 500 ml 1 pc dan 1000 ml 1 pc - Teh Antioksidan Sehat"><img src="https://sg-test-11.slatic.net/p/94cc42cb017df25236ee2103d4c7a326.jpg" alt="ITO EN Oi Ocha Family 3 pcs Ukuran 300 ml 1 pc, 500 ml 1 pc dan 1000 ml 1 pc - Teh Antioksidan Sehat" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>ITO EN Oi Ocha Family 3 pcs Ukuran 300 ml 1 pc, 500 ml 1 pc dan 1000 ml 1 pc - Teh Antioksidan Sehat</h2>
       <p class="price">Rp51.500</p>
-      <p class="meta"><span>Stok: 31960</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f57GC?t=p-i91nyOf-sG1XaTX&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/q5sGSizG" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -676,108 +829,119 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="18832776779">
-    <a class="thumb" href="https://youtu.be/isZnjJVirtQ" target="_blank" rel="noopener" aria-label="Tonton video: Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky"><img src="https://id-live-01.slatic.net/p/dc6f39d16235f424a7b3eb37c726462b.jpg" alt="Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="18832776779" data-name="Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky">
+    <a class="thumb" href="https://youtu.be/isZnjJVirtQ" data-video-id="isZnjJVirtQ" target="_blank" rel="noopener" aria-label="Tonton video: Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky"><img src="https://id-live-01.slatic.net/p/dc6f39d16235f424a7b3eb37c726462b.jpg" alt="Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Edwin Jeans - Men&#x27;s Denim Trousers Regular Fit Non Stretch Chino Denim Jeans Milan Dark Khaky</h2>
       <p class="price">Rp289.900</p>
-      <p class="meta"><span>Stok: 176</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0f5dsk?t=p-iKYWPYB-s22u1Tq3&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8355526597">
-    <a class="thumb" href="https://youtu.be/w4LvaxvgaE8" target="_blank" rel="noopener" aria-label="Tonton video: Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health"><img src="https://id-live-01.slatic.net/p/c84153ce3fa26f7778cac6b5df59983f.jpg" alt="Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8355526597" data-name="Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health">
+    <a class="thumb" href="https://youtu.be/w4LvaxvgaE8" data-video-id="w4LvaxvgaE8" target="_blank" rel="noopener" aria-label="Tonton video: Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health"><img src="https://id-live-01.slatic.net/p/c84153ce3fa26f7778cac6b5df59983f.jpg" alt="Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Eelhoe Lion&#x27;s Mane Mushroom 5000mg supports neurological, cardiovascular, and Digestive Health</h2>
       <p class="price">Rp86.802</p>
-      <p class="meta"><span>Stok: 99998</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.046uCS?t=p-i97SwA1-sG8LGVQ&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
     </div>
-  </section>  <section class="cat" id="bayi-mainan-buku">
-    <div class="cat-head"><h2>Bayi, Mainan &amp; Buku</h2><span class="cat-count">4 produk</span></div>
+  </section>  <section class="cat" id="bayi-mainan-buku" data-cat="Bayi, Mainan &amp; Buku">
+    <div class="cat-head"><h2>Bayi, Mainan &amp; Buku</h2><span class="cat-count">2 produk</span></div>
     <div class="grid">
-  <article class="card" data-pid="6761598016">
-    <a class="thumb" href="https://youtu.be/v9PicI9aKU4" target="_blank" rel="noopener" aria-label="Tonton video: FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike"><img src="https://id-live-01.slatic.net/p/df3baed3d53018cabdd92c4755f9a05e.jpg" alt="FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="6761598016" data-name="FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike">
+    <a class="thumb" href="https://youtu.be/v9PicI9aKU4" data-video-id="v9PicI9aKU4" target="_blank" rel="noopener" aria-label="Tonton video: FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike"><img src="https://id-live-01.slatic.net/p/df3baed3d53018cabdd92c4755f9a05e.jpg" alt="FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike</h2>
       <p class="price">Rp174.442</p>
-      <p class="meta"><span>Stok: 33705</span><span class="sold">Terjual: 7</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0522cX?t=p-i7NayWW-sFxFw5Q&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="6320622136">
-    <a class="thumb" href="https://youtu.be/aoxAzr-NeTc" target="_blank" rel="noopener" aria-label="Tonton video: ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP"><img src="https://sg-live-01.slatic.net/p/43358712a7450539f356c9a60dfc48cc.jpg" alt="ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP</h2>
-      <p class="price">Rp67.150</p>
-      <p class="meta"><span>Stok: 121</span><span class="sold">Terjual: 0</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.04ujt4?t=p-i6tkgYK-sD63GQW&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>
-  <article class="card" data-pid="8315574411">
-    <a class="thumb" href="https://youtu.be/_vSuZ-_gTtc" target="_blank" rel="noopener" aria-label="Tonton video: One Family Mai NAN Ride-On Car ON g Kids M361 Kids Sit-On Scooter Den Gan Music Ride ON Twist Car"><img src="https://id-live-01.slatic.net/p/c9c9d65844d0da2f3d8c63efcef2587b.jpg" alt="One Family Mai NAN Ride-On Car ON g Kids M361 Kids Sit-On Scooter Den Gan Music Ride ON Twist Car" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8315574411" data-name="One Family Mai NAN Ride-On Car ON g Kids M361 Kids Sit-On Scooter Den Gan Music Ride ON Twist Car">
+    <a class="thumb" href="https://youtu.be/_vSuZ-_gTtc" data-video-id="_vSuZ-_gTtc" target="_blank" rel="noopener" aria-label="Tonton video: One Family Mai NAN Ride-On Car ON g Kids M361 Kids Sit-On Scooter Den Gan Music Ride ON Twist Car"><img src="https://id-live-01.slatic.net/p/c9c9d65844d0da2f3d8c63efcef2587b.jpg" alt="One Family Mai NAN Ride-On Car ON g Kids M361 Kids Sit-On Scooter Den Gan Music Ride ON Twist Car" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>One Family Mai NAN Ride-On Car ON g Kids M361 Kids Sit-On Scooter Den Gan Music Ride ON Twist Car</h2>
       <p class="price">Rp92.534</p>
-      <p class="meta"><span>Stok: 5111</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.0fUOok?t=p-i94lIlv-sG4yFAG&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8758218721">
-    <a class="thumb" href="https://youtu.be/k_1xkGBcKdM" target="_blank" rel="noopener" aria-label="Tonton video: Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media"><img src="https://id-live-01.slatic.net/p/922a73bb32a68f010109445d946e93b1.png" alt="Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+    </div>
+  </section>  <section class="cat" id="lainnya" data-cat="Lainnya">
+    <div class="cat-head"><h2>Lainnya</h2><span class="cat-count">8 produk</span></div>
+    <div class="grid">
+  <article class="card" data-pid="8418680654" data-name="DRACCO Cover tatakan dudukan tempat plat nomor mobil carbon hitam dan glossy perekat 2 pcs premium">
+    <a class="thumb" href="https://youtu.be/PlW7bN537MY" data-video-id="PlW7bN537MY" target="_blank" rel="noopener" aria-label="Tonton video: DRACCO Cover tatakan dudukan tempat plat nomor mobil carbon hitam dan glossy perekat 2 pcs premium"><img src="https://id-live-01.slatic.net/p/ac5563b71805c719dd0fbb318bcaf79f.jpg" alt="DRACCO Cover tatakan dudukan tempat plat nomor mobil carbon hitam dan glossy perekat 2 pcs premium" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
-      <h2>Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media</h2>
-      <p class="price">Rp50.900</p>
-      <p class="meta"><span>Stok: 110</span><span class="sold">Terjual: 3</span></p>
+      <h2>DRACCO Cover tatakan dudukan tempat plat nomor mobil carbon hitam dan glossy perekat 2 pcs premium</h2>
+      <p class="price">Rp76.050</p>
       <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.04hdIs?t=p-i9YiamH-sHgVedx&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
+        <a class="btn" href="https://s.lazada.co.id/s.05myfn?t=p-i9BjvPq-sGDeR1b&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
+  <article class="card" data-pid="8733230177" data-name="Visalux Lunance T5 18W Led Lamp - White, Yellow, Red, Green, Blue Light (Lnc-Vbt5118)">
+    <a class="thumb" href="https://youtu.be/AkUwqEKtIKY" data-video-id="AkUwqEKtIKY" target="_blank" rel="noopener" aria-label="Tonton video: Visalux Lunance T5 18W Led Lamp - White, Yellow, Red, Green, Blue Light (Lnc-Vbt5118)"><img src="https://id-live-01.slatic.net/p/b157ca8b1760d230e22ba96b952dc635.png" alt="Visalux Lunance T5 18W Led Lamp - White, Yellow, Red, Green, Blue Light (Lnc-Vbt5118)" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Visalux Lunance T5 18W Led Lamp - White, Yellow, Red, Green, Blue Light (Lnc-Vbt5118)</h2>
+      <p class="price">Rp103.900</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05Nqw0?t=p-i9X1k7F-sHeVQD7&amp;sub_id1=lazadabot&amp;sub_id2=20261220" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
     </div>
-  </section>  <section class="cat" id="lainnya">
-    <div class="cat-head"><h2>Lainnya</h2><span class="cat-count">4 produk</span></div>
-    <div class="grid">
-  <article class="card" data-pid="7978176362">
-    <a class="thumb" href="https://youtu.be/HDxx9rUhnIs" target="_blank" rel="noopener" aria-label="Tonton video: Sensor CKP 4 Kaki Aerox 155 Lama New Lexi Nmax Baru 155 Spul Sepul Spull Spol Spool Startor Stator"><img src="https://sg-test-11.slatic.net/p/520772c2a1513135bf91e7dcd0849ce2.jpg" alt="Sensor CKP 4 Kaki Aerox 155 Lama New Lexi Nmax Baru 155 Spul Sepul Spull Spol Spool Startor Stator" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  </article>
+  <article class="card" data-pid="8809936913" data-name="Honda Revo Absolute Motorcycle Cover Transparent Thick Waterproof Premium Anti-Rain Anti-Scratch Cover">
+    <a class="thumb" href="https://youtu.be/_3nka7xj96s" data-video-id="_3nka7xj96s" target="_blank" rel="noopener" aria-label="Tonton video: Honda Revo Absolute Motorcycle Cover Transparent Thick Waterproof Premium Anti-Rain Anti-Scratch Cover"><img src="https://id-live-01.slatic.net/p/f6f8c4c66f0b5ff270e0a447df436dba.jpg" alt="Honda Revo Absolute Motorcycle Cover Transparent Thick Waterproof Premium Anti-Rain Anti-Scratch Cover" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Honda Revo Absolute Motorcycle Cover Transparent Thick Waterproof Premium Anti-Rain Anti-Scratch Cover</h2>
+      <p class="price">Rp97.500</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05mHAj?t=p-i9cDb2f-sHjcQna&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="8650920653" data-name="Terrel man basic cagoule jacket navy olah raga gym lari running">
+    <a class="thumb" href="https://youtu.be/Y-kUK9w0ugo" data-video-id="Y-kUK9w0ugo" target="_blank" rel="noopener" aria-label="Tonton video: Terrel man basic cagoule jacket navy olah raga gym lari running"><img src="https://id-live-01.slatic.net/p/24b57f02001c857ebd3c62542eab43f0.jpg" alt="Terrel man basic cagoule jacket navy olah raga gym lari running" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
+    <div class="card-body">
+      <h2>Terrel man basic cagoule jacket navy olah raga gym lari running</h2>
+      <p class="price">Rp169.080</p>
+      <div class="buy-links">
+        <a class="btn" href="https://s.lazada.co.id/s.05mwjJ?t=p-i9RSNeH-sHY5QSE&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-pid="7978176362" data-name="Sensor CKP 4 Kaki Aerox 155 Lama New Lexi Nmax Baru 155 Spul Sepul Spull Spol Spool Startor Stator">
+    <a class="thumb" href="https://youtu.be/HDxx9rUhnIs" data-video-id="HDxx9rUhnIs" target="_blank" rel="noopener" aria-label="Tonton video: Sensor CKP 4 Kaki Aerox 155 Lama New Lexi Nmax Baru 155 Spul Sepul Spull Spol Spool Startor Stator"><img src="https://sg-test-11.slatic.net/p/520772c2a1513135bf91e7dcd0849ce2.jpg" alt="Sensor CKP 4 Kaki Aerox 155 Lama New Lexi Nmax Baru 155 Spul Sepul Spull Spol Spool Startor Stator" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Sensor CKP 4 Kaki Aerox 155 Lama New Lexi Nmax Baru 155 Spul Sepul Spull Spol Spool Startor Stator</h2>
       <p class="price">Rp101.480</p>
-      <p class="meta"><span>Stok: 114</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04hTwP?t=p-i8hvc7u-sFiE6JG&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7746116937">
-    <a class="thumb" href="https://youtu.be/z5SZS60EPlE" target="_blank" rel="noopener" aria-label="Tonton video: Olive Care Pembersih Bulu Kucing/Anjing POCKET ROLLER 2in1 Mini Size Dua Sisi Stiker Roll &amp; Sikat"><img src="https://sg-test-11.slatic.net/p/29f4603b733d5af9f3c33e382322763b.jpg" alt="Olive Care Pembersih Bulu Kucing/Anjing POCKET ROLLER 2in1 Mini Size Dua Sisi Stiker Roll &amp; Sikat" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7746116937" data-name="Olive Care Pembersih Bulu Kucing/Anjing POCKET ROLLER 2in1 Mini Size Dua Sisi Stiker Roll &amp; Sikat">
+    <a class="thumb" href="https://youtu.be/z5SZS60EPlE" data-video-id="z5SZS60EPlE" target="_blank" rel="noopener" aria-label="Tonton video: Olive Care Pembersih Bulu Kucing/Anjing POCKET ROLLER 2in1 Mini Size Dua Sisi Stiker Roll &amp; Sikat"><img src="https://sg-test-11.slatic.net/p/29f4603b733d5af9f3c33e382322763b.jpg" alt="Olive Care Pembersih Bulu Kucing/Anjing POCKET ROLLER 2in1 Mini Size Dua Sisi Stiker Roll &amp; Sikat" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Olive Care Pembersih Bulu Kucing/Anjing POCKET ROLLER 2in1 Mini Size Dua Sisi Stiker Roll &amp; Sikat</h2>
       <p class="price">Rp63.240</p>
-      <p class="meta"><span>Stok: 8939</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04OZAk?t=p-i8SDurx-sFXmNcN&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
-  <article class="card" data-pid="7868514737">
-    <a class="thumb" href="https://youtu.be/611k2Eg86pQ" target="_blank" rel="noopener" aria-label="Tonton video: Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan"><img src="https://sg-test-11.slatic.net/p/0197d3837117544a42ec0cc5a4b75416.jpg" alt="Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="7868514737" data-name="Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan">
+    <a class="thumb" href="https://youtu.be/611k2Eg86pQ" data-video-id="611k2Eg86pQ" target="_blank" rel="noopener" aria-label="Tonton video: Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan"><img src="https://sg-test-11.slatic.net/p/0197d3837117544a42ec0cc5a4b75416.jpg" alt="Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Kunci Kontak Only Yamaha Mio Lama 5TL Old Smile Sporty Jupiter MX Key Depan</h2>
       <p class="price">Rp73.090</p>
-      <p class="meta"><span>Stok: 48</span><span class="sold">Terjual: 0</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04GXuk?t=p-i8aVU81-sFaWJUq&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
         <a class="btn" href="https://atid.me/go/IL2l9Ti6" target="_blank" rel="noopener">Lihat di TikTok</a>
@@ -785,181 +949,103 @@ section[id]{scroll-margin-top:64px}
       </div>
     </div>
   </article>
-  <article class="card" data-pid="8174080285">
-    <a class="thumb" href="https://youtu.be/d7iaaa23imU" target="_blank" rel="noopener" aria-label="Tonton video: Sticker Doll&#x27;s House Fun Pack (Over 600 Stickers)"><img src="https://id-live-01.slatic.net/p/97e64ee9d10462ccd68f946b37db1b88.jpg" alt="Sticker Doll&#x27;s House Fun Pack (Over 600 Stickers)" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
+  <article class="card" data-pid="8174080285" data-name="Sticker Doll&#x27;s House Fun Pack (Over 600 Stickers)">
+    <a class="thumb" href="https://youtu.be/d7iaaa23imU" data-video-id="d7iaaa23imU" target="_blank" rel="noopener" aria-label="Tonton video: Sticker Doll&#x27;s House Fun Pack (Over 600 Stickers)"><img src="https://id-live-01.slatic.net/p/97e64ee9d10462ccd68f946b37db1b88.jpg" alt="Sticker Doll&#x27;s House Fun Pack (Over 600 Stickers)" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Tonton</span></a>
     <div class="card-body">
       <h2>Sticker Doll&#x27;s House Fun Pack (Over 600 Stickers)</h2>
       <p class="price">Rp145.000</p>
-      <p class="meta"><span>Stok: 24</span><span class="sold">Terjual: 1</span></p>
       <div class="buy-links">
         <a class="btn" href="https://s.lazada.co.id/s.04u6wx?t=p-i8vBbgb-sFuasPk&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
       </div>
     </div>
   </article>
     </div>
-  </section>  <p class="section-label" id="unggulan">Unggulan · Terjual terbanyak</p>  <section class="grid" aria-label="Unggulan">  <article class="card" data-pid="8103264801">
-    <a class="thumb" href="https://youtu.be/pnoHVVw4vjM" target="_blank" rel="noopener" aria-label="Tonton video: [ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan"><img src="https://id-live-01.slatic.net/p/1ee7d9ef8a14d622d8464da988bb3c57.png" alt="[ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan" loading="eager" decoding="async" fetchpriority="high"><span class="badge red">Terlaris</span><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>[ALL BEST SELLER OMBRE LIPS] Paket Ombre Mattelast Lip Cream &amp; Glassy Lip Tint -  Warna Intense, Tahan Lama &amp; Ringan</h2>
-      <p class="price">Rp51.840</p>
-      <p class="meta"><span>Stok: 204398</span><span class="sold">Terjual: 50</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.0f5TKE?t=p-i8qOTLN-sFoveer&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
-        <a class="btn" href="https://atid.me/go/wl9SIeEb" target="_blank" rel="noopener">Lihat di TikTok</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="6761598016">
-    <a class="thumb" href="https://youtu.be/v9PicI9aKU4" target="_blank" rel="noopener" aria-label="Tonton video: FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike"><img src="https://id-live-01.slatic.net/p/df3baed3d53018cabdd92c4755f9a05e.jpg" alt="FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike" loading="eager" decoding="async" fetchpriority="high"><span class="badge red">Terlaris</span><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike</h2>
-      <p class="price">Rp174.442</p>
-      <p class="meta"><span>Stok: 33705</span><span class="sold">Terjual: 7</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.0522cX?t=p-i7NayWW-sFxFw5Q&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="471628088">
-    <a class="thumb" href="https://youtu.be/_XKgbDd6MjQ" target="_blank" rel="noopener" aria-label="Tonton video: Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal"><img src="https://id-live-01.slatic.net/p/8955851a3ed0934f2ed90dfc90af2ecc.png" alt="Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal" loading="lazy" decoding="async"><span class="badge red">Terlaris</span><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>Revlon Colorstay Longwear Makeup |   Liquid Foundation for Normal/Dry Skin |   Long-Lasting up to 24 Hours, Full Coverage, Hydrating, Moisturizing &amp; Lightweight Feel |    Hyaluronic Acid, 122% Moisture Boost &amp; Uv Protection |    Halal</h2>
-      <p class="price">Rp135.000</p>
-      <p class="meta"><span>Stok: 43</span><span class="sold">Terjual: 7</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.04uxZE?t=p-iVuu0e-sgNlet&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
-        <a class="btn" href="https://atid.me/go/WZ5d1btl" target="_blank" rel="noopener">Lihat di TikTok</a>
-        <a class="btn" href="https://atid.me/go/EhVRTF89" target="_blank" rel="noopener">Lihat di Tokopedia</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="8142288740">
-    <a class="thumb" href="https://youtu.be/nEXT0J03uCk" target="_blank" rel="noopener" aria-label="Tonton video: Patris Mila women&#x27;s sandals heels/heel 3 cm"><img src="https://id-live-01.slatic.net/p/889342f7bec1c28e207dff29b46a9db1.jpg" alt="Patris Mila women&#x27;s sandals heels/heel 3 cm" loading="lazy" decoding="async"><span class="badge red">Terlaris</span><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>Patris Mila women&#x27;s sandals heels/heel 3 cm</h2>
-      <p class="price">Rp229.000</p>
-      <p class="meta"><span>Stok: 3143</span><span class="sold">Terjual: 3</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.0fULVw?t=p-i8t2DFk-sFrveQl&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="8291714107">
-    <a class="thumb" href="https://youtu.be/h7fd5yNtlUU" target="_blank" rel="noopener" aria-label="Tonton video: Corkcicle Go Cup XL 32oz - Lover"><img src="https://id-live-01.slatic.net/p/15b6f9dd39480606d777f974cf5627ee.jpg" alt="Corkcicle Go Cup XL 32oz - Lover" loading="lazy" decoding="async"><span class="badge red">Terlaris</span><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>Corkcicle Go Cup XL 32oz - Lover</h2>
-      <p class="price">Rp729.000</p>
-      <p class="meta"><span>Stok: 68</span><span class="sold">Terjual: 3</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.04uuWb?t=p-i939BcJ-sG2wVcZ&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
-        <a class="btn" href="https://atid.me/go/WWvpMlFm" target="_blank" rel="noopener">Lihat di TikTok</a>
-        <a class="btn" href="https://atid.me/go/ijFNgZbZ" target="_blank" rel="noopener">Lihat di Tokopedia</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="8746326117">
-    <a class="thumb" href="https://youtu.be/t0dghXqxOHE" target="_blank" rel="noopener" aria-label="Tonton video: Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black"><img src="https://id-live-01.slatic.net/p/b4c953af98a7edd77203011eec264b79.jpg" alt="Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black" loading="lazy" decoding="async"><span class="badge red">Terlaris</span><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>Spotec Sneakers Bishop Men&#x27;s Women&#x27;s Sneakers Dark Gray - Black</h2>
-      <p class="price">Rp341.900</p>
-      <p class="meta"><span>Stok: 5</span><span class="sold">Terjual: 3</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.046CIk?t=p-i9Xugy5-sHfRSYd&amp;sub_id1=lazadabot&amp;sub_id2=20261212" target="_blank" rel="noopener">Lihat di Lazada</a>
-        <a class="btn" href="https://atid.me/go/K10fqRaq" target="_blank" rel="noopener">Lihat di TikTok</a>
-        <a class="btn" href="https://atid.me/go/pcqzJsiw" target="_blank" rel="noopener">Lihat di Tokopedia</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="8758218721">
-    <a class="thumb" href="https://youtu.be/k_1xkGBcKdM" target="_blank" rel="noopener" aria-label="Tonton video: Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media"><img src="https://id-live-01.slatic.net/p/922a73bb32a68f010109445d946e93b1.png" alt="Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media" loading="lazy" decoding="async"><span class="badge red">Terlaris</span><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>Children&#x27;s Coloring Book Happy Coloring Series Vol 2 Dinosaurs Series Pet Animals Series Transportation Series Free Sticker Cklik Media</h2>
-      <p class="price">Rp50.900</p>
-      <p class="meta"><span>Stok: 110</span><span class="sold">Terjual: 3</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.04hdIs?t=p-i9YiamH-sHgVedx&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  </section>  <p class="section-label" id="terbaru">Terbaru</p>  <section class="grid" aria-label="Produk terbaru">  <article class="card" data-pid="6761598016">
-    <a class="thumb" href="https://youtu.be/v9PicI9aKU4" target="_blank" rel="noopener" aria-label="Tonton video: FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike"><img src="https://id-live-01.slatic.net/p/df3baed3d53018cabdd92c4755f9a05e.jpg" alt="FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike" loading="eager" decoding="async" fetchpriority="high"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>FR-M97 kids bike toys 3 wheels 2in1 children balance bike balance bike ride on kids push bike</h2>
-      <p class="price">Rp174.442</p>
-      <p class="meta"><span>Stok: 33705</span><span class="sold">Terjual: 7</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.0522cX?t=p-i7NayWW-sFxFw5Q&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="7944356363">
-    <a class="thumb" href="https://youtu.be/xDbs6EXEVTw" target="_blank" rel="noopener" aria-label="Tonton video: NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )"><img src="https://sg-test-11.slatic.net/p/b09fde7b0de0c2ed85d002bb9b8bb577.jpg" alt="NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )" loading="eager" decoding="async" fetchpriority="high"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>NMR Gamis Rayon D Vol 2149-2 ( INC Hijab )</h2>
-      <p class="price">Rp252.000</p>
-      <p class="meta"><span>Stok: 2</span><span class="sold">Terjual: 1</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.052dAX?t=p-i8fdi03-sFfesTE&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="8684918310">
-    <a class="thumb" href="https://youtu.be/IfQlx66WfHE" target="_blank" rel="noopener" aria-label="Tonton video: KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic"><img src="https://sg-test-11.slatic.net/p/627e8e5cbcbec617327820cb1c83280a.jpg" alt="KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>KISUBO READY! Rak Mainan Serbaguna Rak Susun Serbaguna Rak Buku Rak Minimalis Rack Shelf Aesthetic</h2>
-      <p class="price">Rp550.000</p>
-      <p class="meta"><span>Stok: 81</span><span class="sold">Terjual: 1</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.05XEDQ?t=p-i9Tl1za-sHbBpfM&amp;sub_id1=lazadabot&amp;sub_id2=20261218" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="6009746533">
-    <a class="thumb" href="https://youtu.be/SpXD8bTLmms" target="_blank" rel="noopener" aria-label="Tonton video: Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive"><img src="https://id-live-01.slatic.net/p/a8a24c32bf66366139bdca4a6dbd6b14.jpg" alt="Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>Bag camera sling bag fit any DSLR and mirrorless waterproof comes with a bonus raincover Zoom 2 Pro series Olive</h2>
-      <p class="price">Rp209.000</p>
-      <p class="meta"><span>Stok: 9</span><span class="sold">Terjual: 0</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.052Y9G?t=p-i6YiHbh-sCciNJW&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="7226996996">
-    <a class="thumb" href="https://youtu.be/1k6o1XxET8E" target="_blank" rel="noopener" aria-label="Tonton video: A Pair of Collection Yuki Mules for Women 3 cm"><img src="https://id-live-01.slatic.net/p/b98d3f6017c14236f0bc41c2d17e72c1.jpg" alt="A Pair of Collection Yuki Mules for Women 3 cm" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>A Pair of Collection Yuki Mules for Women 3 cm</h2>
-      <p class="price">Rp219.000</p>
-      <p class="meta"><span>Stok: 99</span><span class="sold">Terjual: 0</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.05XAMy?t=p-i7t5k3g-sEnT64R&amp;sub_id1=lazadabot&amp;sub_id2=20261219" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="7430010044">
-    <a class="thumb" href="https://youtu.be/4IaqHTwGYGY" target="_blank" rel="noopener" aria-label="Tonton video: SEPASANG COLLECTION Nancy Mules Wanita 3cm"><img src="https://id-live-01.slatic.net/p/a3fb678758d51fe1328b5e29ca3ab8df.jpg" alt="SEPASANG COLLECTION Nancy Mules Wanita 3cm" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>SEPASANG COLLECTION Nancy Mules Wanita 3cm</h2>
-      <p class="price">Rp209.000</p>
-      <p class="meta"><span>Stok: 71</span><span class="sold">Terjual: 0</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.05XCU0?t=p-i86pZ1g-sF6b4BS&amp;sub_id1=lazadabot&amp;sub_id2=20261218" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="8729520959">
-    <a class="thumb" href="https://youtu.be/UTyNWktBqZI" target="_blank" rel="noopener" aria-label="Tonton video: Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43"><img src="https://id-live-01.slatic.net/p/00ff65a55e81fe7242d67e600837a776.jpg" alt="Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>Working Sneakers for You Men&#x27;s Loafers Shoes Formal Casual Moccasin Slip on Code Bq-07 Size 39 - 43</h2>
-      <p class="price">Rp85.000</p>
-      <p class="meta"><span>Stok: 5000</span><span class="sold">Terjual: 1</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.04uN7p?t=p-i9WmBB9-sHeD5yd&amp;sub_id1=lazadabot&amp;sub_id2=20261214" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  <article class="card" data-pid="6320622136">
-    <a class="thumb" href="https://youtu.be/aoxAzr-NeTc" target="_blank" rel="noopener" aria-label="Tonton video: ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP"><img src="https://sg-live-01.slatic.net/p/43358712a7450539f356c9a60dfc48cc.jpg" alt="ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP" loading="lazy" decoding="async"><span class="play"><span aria-hidden="true">▶</span> Video</span></a>
-    <div class="card-body">
-      <h2>ENSIKLOPEDIA 4D JUNIOR: ANTARIKSA MENAKJUBKAN (INCREDIBLE SP</h2>
-      <p class="price">Rp67.150</p>
-      <p class="meta"><span>Stok: 121</span><span class="sold">Terjual: 0</span></p>
-      <div class="buy-links">
-        <a class="btn" href="https://s.lazada.co.id/s.04ujt4?t=p-i6tkgYK-sD63GQW&amp;sub_id1=lazadabot&amp;sub_id2=20261213" target="_blank" rel="noopener">Lihat di Lazada</a>
-      </div>
-    </div>
-  </article>  </section>  <p class="all-link"><a href="semua.html">Lihat semua produk (53) →</a></p>  </div>
+  </section>  <p class="all-link"><a href="semua.html">Lihat semua produk (72) →</a></p>  </div>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <p>Mini shop.</p>
   </div>
 </footer>
+<dialog class="video-dialog" id="video-dialog" aria-label="Pemain video">
+  <div class="video-dialog-box">
+    <button type="button" class="video-close" id="video-close" aria-label="Tutup video">×</button>
+    <div class="video-frame">
+      <iframe id="video-iframe" title="Video produk" src="about:blank"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <a class="video-fallback" id="video-fallback" href="#" target="_blank" rel="noopener">Buka di YouTube</a>
+  </div>
+</dialog>
+<script>
+(function () {
+  var input = document.getElementById('minishop-search');
+  if (!input) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  var status = document.getElementById('search-status');
+  var empty = document.getElementById('search-empty');
+  var total = cards.filter(function (c) { return c.closest('.cat'); }).length;
+
+  function apply() {
+    var q = input.value.trim();
+    var terms = q ? q.toLowerCase().split(/\s+/) : [];
+    var shown = 0;
+    cards.forEach(function (card) {
+      var cat = card.closest('.cat');
+      var hay = ((card.getAttribute('data-name') || '') + ' ' +
+                 (cat ? cat.getAttribute('data-cat') || '' : '')).toLowerCase();
+      var hit = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      card.classList.toggle('is-hidden', !hit);
+      if (hit && cat) shown++;
+    });
+    cats.forEach(function (cat) {
+      cat.classList.toggle('is-hidden', q !== '' && !cat.querySelector('.card:not(.is-hidden)'));
+    });
+    if (status) status.textContent = q ? (shown + ' dari ' + total + ' produk') : '';
+    if (empty) {
+      empty.hidden = !(q !== '' && shown === 0);
+      if (q !== '' && shown === 0) {
+        empty.textContent = 'Tidak ada produk untuk “' + q + '”.';
+      }
+    }
+  }
+
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; apply(); }
+  });
+  apply();
+})();
+</script>
+<script>
+(function () {
+  var dialog = document.getElementById('video-dialog');
+  var iframe = document.getElementById('video-iframe');
+  var fallback = document.getElementById('video-fallback');
+  var close = document.getElementById('video-close');
+  if (!dialog || !iframe || !close) return;
+  close.addEventListener('click', function () { dialog.close(); });
+  fallback.addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('close', function () { iframe.src = 'about:blank'; });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest ? e.target.closest('[data-video-id]') : null;
+    if (!trigger) return;
+    var id = trigger.getAttribute('data-video-id');
+    if (!id) return;
+    e.preventDefault();
+    if (typeof dialog.showModal !== 'function') {
+      window.open(trigger.href, '_blank', 'noopener');
+      return;
+    }
+    if (!dialog.open) dialog.showModal();
+    iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?rel=0&autoplay=1';
+    fallback.href = trigger.getAttribute('href') || ('https://youtu.be/' + id);
+    dialog.setAttribute('aria-label', trigger.getAttribute('aria-label') || 'Pemain video');
+  });
+})();
+</script>
 </body>
 </html>
