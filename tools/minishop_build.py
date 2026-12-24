@@ -524,7 +524,7 @@ def hero_html(b, vid, img, video_url, eager=True):
         '  <section class="hero">\n'
         f'    <div class="hero-media">{media}</div>\n'
         '    <div class="hero-body">\n'
-        '      <p class="kicker">Unggulan</p>\n'
+        '      <p class="kicker">Pilihan</p>\n'
         f'      <h2>{name}</h2>\n'
         f'      <p class="price price-lg">{price_html(b)}</p>\n'
         '      <div class="buy-links">\n'
@@ -731,8 +731,6 @@ FOOTER = r"""  </div>
   var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
   var status = document.getElementById('search-status');
   var empty = document.getElementById('search-empty');
-  var featured = document.getElementById('unggulan-grid');
-  var latest = document.getElementById('terbaru-grid');
   var total = cards.filter(function (c) { return c.closest('.cat'); }).length;
 
   function apply() {
@@ -750,8 +748,6 @@ FOOTER = r"""  </div>
     cats.forEach(function (cat) {
       cat.classList.toggle('is-hidden', q !== '' && !cat.querySelector('.card:not(.is-hidden)'));
     });
-    if (featured) featured.classList.toggle('is-hidden', q !== '');
-    if (latest) latest.classList.toggle('is-hidden', q !== '');
     if (status) status.textContent = q ? (shown + ' dari ' + total + ' produk') : '';
     if (empty) {
       empty.hidden = !(q !== '' && shown === 0);
@@ -1317,13 +1313,7 @@ def catnav_html(groups, extra=None, show_unggulan=True, curated_last=False):
     return '  <nav class="catnav" aria-label="Kategori">' + "".join(items) + '</nav>\n'
 
 
-def stats_html(total, cats, featured, newest):
-    return ('  <div class="stats" aria-label="Ringkasan dashboard">'
-            f'<div class="stat"><div class="n">{total}</div><div class="l">Produk aktif</div></div>'
-            f'<div class="stat"><div class="n">{cats}</div><div class="l">Kategori</div></div>'
-            f'<div class="stat"><div class="n">{featured}</div><div class="l">Unggulan</div></div>'
-            f'<div class="stat"><div class="n">{newest}</div><div class="l">Terbaru</div></div>'
-            '  </div>')
+
 
 
 def cat_section_html(name, pids, pool, added_map, eager=False):
@@ -1490,29 +1480,12 @@ def main():
 
     # kategori dulu: semua produk dikelompokkan per kategori, urut terbaru
     all_groups = cat_groups(active, pool, added_map)
-    parts = [PAGE_HEAD, catnav_html(all_groups, [("terbaru", "Terbaru")], curated_last=True)]
-    parts.insert(2, stats_html(len(active), len(all_groups), min(7, len(ranked)), 8))
+    parts = [PAGE_HEAD, catnav_html(all_groups, None, False)]
     for name in CAT_ORDER + [n for n in sorted(all_groups) if n not in CAT_ORDER]:
         if name in all_groups:
             parts.append(cat_section_html(name, all_groups[name], pool, added_map))
 
-    # unggulan: 7 terlaris
-    parts.append('  <p class="section-label" id="unggulan">Unggulan · Terjual terbanyak</p>')
-    parts.append('  <section class="grid" id="unggulan-grid" aria-label="Unggulan">')
-    for i, pid in enumerate(ranked[:7]):
-        parts.append(card_html(item(pid), pool[pid]["video"], photo(pid),
-                               video_url(pid), eager=(i < 2), badge="Terlaris"))
-    parts.append('  </section>')
-
-    # terbaru: 8 produk terbaru
-    terbaru = sorted(active,
-                    key=lambda p: (-item(p)["tambah"], -item(p)["sold"], p))[:8]
-    parts.append('  <p class="section-label" id="terbaru">Terbaru</p>')
-    parts.append('  <section class="grid" id="terbaru-grid" aria-label="Produk terbaru">')
-    for i, pid in enumerate(terbaru):
-        parts.append(card_html(item(pid), pool[pid]["video"], photo(pid),
-                               video_url(pid), eager=(i < 2)))
-    parts.append('  </section>')
+    
 
     parts.append(f'  <p class="all-link"><a href="semua.html">Lihat semua produk ({len(active)}) →</a></p>')
     parts.append(FOOTER)
